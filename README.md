@@ -6,6 +6,15 @@ You built a model or an agent. It works on the five prompts you tried. Now what?
 
 > **Status:** Phase 1 of 3, design and architecture. Nothing here assumes a particular model vendor, agent framework or hosting setup.
 
+```mermaid
+flowchart LR
+    A[1. Define task<br/>and criteria] --> B[2. Build dataset] --> C[3. Choose graders] --> D[4. Run baseline<br/>several times]
+    D --> E[5. Iterate] --> F{6. Gate}
+    F -- block --> E
+    F -- pass: new baseline --> E
+    F -. new bug becomes a case .-> B
+```
+
 ---
 
 ## Table of contents
