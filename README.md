@@ -20,15 +20,16 @@ flowchart LR
 ## Table of contents
 
 1. [Who this is for](#who-this-is-for)
-2. [Core vocabulary](#core-vocabulary)
-3. [The running example](#the-running-example)
-4. [Methodology guide](#methodology-guide)
-5. [Quality criteria catalogue](#quality-criteria-catalogue)
-6. [Proposed architecture](#proposed-architecture)
-7. [Roadmap](#roadmap)
-8. [Contributing](#contributing)
-9. [Open questions](#open-questions)
-10. [Licence](#licence)
+2. [From QA to evals](#from-qa-to-evals)
+3. [Core vocabulary](#core-vocabulary)
+4. [The running example](#the-running-example)
+5. [Methodology guide](#methodology-guide)
+6. [Quality criteria catalogue](#quality-criteria-catalogue)
+7. [Proposed architecture](#proposed-architecture)
+8. [Roadmap](#roadmap)
+9. [Contributing](#contributing)
+10. [Open questions](#open-questions)
+11. [Licence](#licence)
 
 ---
 
@@ -44,6 +45,40 @@ After reading this guide you will be able to:
 - Run a baseline several times and read the spread, not only the average.
 - Tell a real improvement from noise.
 - Block a change that makes things worse, the same way CI blocks a failing unit test.
+
+---
+
+## From QA to evals
+
+If you come from software testing, start here. In classic QA you ask "did it pass?". With a model or an agent you ask "how often does it pass, and is the change bigger than the noise?"
+
+```mermaid
+flowchart LR
+    subgraph QA["Software testing: deterministic"]
+        direction LR
+        i1[Input] --> c[Code] --> o[One output] --> a{"Equals expected?"} --> v1[Pass or fail]
+    end
+    subgraph EV["Evals: non-deterministic"]
+        direction LR
+        i2[Case] --> s[Model or agent] --> r["N runs, N traces"] --> g[Graders] --> pr[Pass rate] --> b{"Compare to baseline"} --> v2[Pass or block]
+    end
+    QA ~~~ EV
+```
+
+| Software testing | In evals | Why it changes |
+|---|---|---|
+| Assertion, `f(x) == y` | Grader: rule, LLM judge or human | Many different outputs can be correct. One proposal asserts a probability instead: the output satisfies a property at least a set share of the time ([AgentAssay](https://arxiv.org/abs/2603.02601), *to verify*). |
+| Verdict from one execution | Verdict from repeated runs | [Dobslaw et al.](https://arxiv.org/html/2503.00481) (*to verify*) separate "atomic" checks on one run from "aggregated" checks across many runs. |
+| Pass or fail | Pass rate over trials | [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) distinguishes "at least one of k trials succeeds" (pass@k) from "all k trials succeed" (pass^k). |
+| Regression test | Regression set, compared to a baseline | The same [Anthropic article](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) says regression evals should pass nearly 100% of the time. |
+| Flaky test | Expected variation, which you measure | Rerunning until green hides real failures. |
+| CI gate | Gate that allows for the noise band | A small score movement may be noise. [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes a third verdict, "inconclusive". |
+| Code coverage | Coverage of topics, tools and edge cases by your dataset | A prompt or a model has no lines of code to cover. |
+
+Where the analogy stops working:
+
+- **The grader can be non-deterministic too.** An LLM judge is a test that you also have to test.
+- **Asserting the exact path is brittle.** An agent can reach a correct result through a different sequence of tool calls. Grade the result, and check specific tool calls only where they matter, such as safety.
 
 ---
 
