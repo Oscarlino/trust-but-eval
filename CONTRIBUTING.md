@@ -29,7 +29,7 @@ External contributors always open a pull request. One maintainer reviews it; for
 
 - **Stay vendor-neutral.** Vendor-specific examples are welcome only when clearly marked as illustrative, with a neutral version alongside.
 - **Write for the reader in the [Who this is for](README.md#who-this-is-for) section.** Short sentences, concrete examples, every term explained on first use.
-- **Use the guide's own vocabulary.** If a word is defined in [Core vocabulary](README.md#core-vocabulary), use it with that meaning. If you need a new term, add it there first.
+- **Use the guide's own vocabulary.** If a word is defined in [Core vocabulary](docs/vocabulary.md), use it with that meaning. If you need a new term, add it there first.
 - **Propose new quality criteria with the same six fields** as the catalogue: name, what it measures, how to measure it, a pass example, a fail example, the common pitfall.
 - **Open an issue before a large change**, so we can agree on direction first.
 
