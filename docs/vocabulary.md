@@ -15,7 +15,7 @@ These words are used loosely in the wild. In this repository they mean exactly t
 | **LLM-as-judge** | A language model, given a rubric, that grades another model's output. Flexible but itself non-deterministic and biased. You must check it against humans. | A fuzzy assertion you also have to test |
 | **Human grader** | A person grading against a written rubric. Slow and costly, but the ground truth you calibrate the other graders against. | Manual QA |
 | **Baseline** | The recorded results of the current system, run several times, that every change is compared against. | The last green build on `main` |
-| **Regression** | A case, or a score, that was passing in the baseline and fails after a change. | A test that used to pass |
+| **Regression** | A drop from the baseline that normal variation between runs does not explain. For a score: it falls by more than the noise band. For a case in the regression set: its pass rate falls below the minimum you set, and extra runs confirm it. For a safety case: any unsafe answer. | A test that used to pass |
 | **Flakiness** | A case whose pass/fail result changes between runs with no change to the system. In LLM systems some flakiness is expected; you measure it rather than ignore it. | A flaky test |
 
 More words you will meet:
@@ -23,4 +23,4 @@ More words you will meet:
 - **Case**: one row of a dataset. An input, plus whatever you need to grade it (expected answer, expected tool calls, tags).
 - **Trace**: the full record of one agent run: every model call, every tool call with arguments and results, tokens and timings. You grade agents from traces, not only from their final answer.
 - **Regression set**: the part of your dataset made of cases that once failed, usually bugs found in use. They stay in the suite forever so the same bug cannot come back unnoticed.
-- **Noise band**: how much a score moves between repeated runs of the baseline when nothing has changed. A difference smaller than the noise band is not yet evidence of a real change.
+- **Noise band**: how much a score moves between repeated runs of the baseline when nothing has changed. A difference smaller than the noise band is not yet evidence of a real change. It applies to a score over many cases, never to a single case, which you judge by its pass rate.

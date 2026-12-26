@@ -31,7 +31,7 @@ These are unresolved. Comments and proposals are welcome in issues.
 
 1. **Dataset format.** JSONL, YAML, or both? How should expected tool calls with partially flexible arguments be written?
 2. **How many repeated runs by default?** Five is a starting guess. Should the harness suggest a number from the observed flakiness instead?
-3. **How to set the noise band.** Is the spread of the baseline runs enough, or should the harness use a proper statistical test? Which one is simplest for juniors to understand?
+3. **How to set the noise band.** Is the spread of the baseline runs enough, or should the harness use a proper statistical test? Which one is simplest for juniors to understand? How many extra runs are enough to confirm a regression on a single case?
 4. **Judge calibration.** How many human-graded cases are enough to trust a judge on a given rubric, and how should disagreement be reported?
 5. **Held-out set hygiene.** How do we make it hard, in tooling, to look at held-out failures by accident?
 6. **External benchmarks.** Should the guide point to public benchmarks or papers on LLM evaluation as further reading? Any added must be flagged *to verify*, and no scores should be quoted from memory.

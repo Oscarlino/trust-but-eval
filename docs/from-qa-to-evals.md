@@ -22,7 +22,7 @@ flowchart LR
 | Assertion, `f(x) == y` | Grader: rule, LLM judge or human | Many different outputs can be correct. One proposal asserts a probability instead: the output satisfies a property at least a set share of the time ([AgentAssay](https://arxiv.org/abs/2603.02601), *to verify*). |
 | Verdict from one execution | Verdict from repeated runs | [Dobslaw et al.](https://arxiv.org/html/2503.00481) (*to verify*) separate "atomic" checks on one run from "aggregated" checks across many runs. |
 | Pass or fail | Pass rate over trials | [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) distinguishes "at least one of k trials succeeds" (pass@k) from "all k trials succeed" (pass^k). |
-| Regression test | Regression set, compared to a baseline | The same [Anthropic article](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) says regression evals should pass nearly 100% of the time. |
+| Regression test | Regression set, each case held to a minimum pass rate | The same [Anthropic article](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) says regression evals should pass nearly 100% of the time. |
 | Flaky test | Expected variation, which you measure | Rerunning until green hides real failures. |
 | CI gate | Gate that allows for the noise band | A small score movement may be noise. [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes a third verdict, "inconclusive". |
 | Code coverage | Coverage of topics, tools and edge cases by your dataset | A prompt or a model has no lines of code to cover. |

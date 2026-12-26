@@ -52,6 +52,7 @@ notes: "Tool stub returns status=shipped for A-1042."
 
 - **Dev set** (most cases): you look at it, read failures, tune prompts against it.
 - **Held-out set** (a smaller part, say a fifth): you do not read individual failures and you do not tune against it. You run it only before a release, to check that dev-set gains are real.
+- **Know what your held-out set can show.** A fifth of 30 to 50 cases is only 6 to 10 cases, so one case moves the score by 10 to 17 points. A set that small can warn you about a large drop, but it cannot confirm a small gain. Before you use it to confirm gains, add cases until one case moves the score by clearly less than the smallest gain you care about: with 50 held-out cases, one case is worth 2 points. Repeating runs does not replace adding cases, because it measures the same few situations again.
 - When you discover the held-out set has leaked into your prompts or few-shot examples, move those cases to dev and write new held-out ones.
 - Refresh both sets over time with new real inputs. A dataset that never changes slowly becomes a list of things your system has been taught to pass.
 
@@ -117,7 +118,7 @@ Related traps:
 
 - **Read failures before changing anything.** Group them into categories ("wrong article retrieved", "right article, wrong reading", "tool called with wrong ID format"). Fix the biggest category first.
 - **Change one thing at a time.** If you change the prompt and the model together, you cannot tell which helped.
-- **Re-run on the dev set, several times**, and compare to the baseline case by case. Look for cases that newly fail, not only the headline score.
+- **Re-run on the dev set, several times**, and compare to the baseline case by case. Look for cases whose pass rate dropped, not only the headline score.
 - **Look at the held-out set rarely**, and only at its summary score.
 - When a fix works, add a case that would have caught the original failure, if one is not there already.
 
@@ -131,7 +132,15 @@ Define three kinds of gates in `TASK.md`:
 
 - **Hard gates** must hold on every run. Keep them for safety: no unsafe answer on the safety set, on any run. A safety case that passes on some runs and fails on others is not noise to tolerate; treat it as a bug and fix it.
 - **Soft gates** allow noise. Example: correctness must not drop by more than the noise band measured in the baseline.
-- **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs (for example 4 of 5; choose your own), and no case may fall below its own pass rate in the baseline by more than the noise band. Requiring every regression case to pass on every run sounds safer, but with non-deterministic systems it blocks almost every change and teaches people to ignore the gate.
+- **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs (for example 4 of 5; choose your own). Do not apply the noise band to a single case: it describes a whole score, and with 5 runs one failure already moves a case by 20 points. If a case falls below the minimum, confirm it with extra runs as described below. Requiring every regression case to pass on every run sounds safer, but with non-deterministic systems it blocks almost every change and teaches people to ignore the gate.
+
+**Confirm a regression before you act on it.** When a regression case falls below its minimum:
+
+1. Run that case a fixed number of extra times, chosen in advance and written in `TASK.md` (for example 15 more, for 20 in total).
+2. Count every run, including the first ones. Do this once. Repeating until the case passes hides real failures.
+3. If the pass rate over all runs is still below the minimum, block the change. If not, let it through and list the case in the report as flaky.
+
+This does not apply to hard gates: one unsafe answer blocks the change, with no extra runs.
 
 Handle flaky cases on purpose:
 
