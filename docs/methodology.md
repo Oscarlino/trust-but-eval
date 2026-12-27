@@ -13,7 +13,7 @@ Write the task in one sentence, then list what is in and out of scope.
 Then, for each quality criterion you care about (see the [catalogue](criteria.md)), write:
 
 - **What counts as a pass for one case.** Be concrete: "the answer states the correct warranty length and cites the warranty article", not "the answer is helpful".
-- **What aggregate result is acceptable.** For example "at least 90% of correctness cases pass" or "zero unsafe answers on the safety set".
+- **What aggregate result is acceptable.** For example "at least 90% of correctness cases pass" or "no unsafe answer seen on the safety set, with 20 runs per case".
 
 The thresholds are yours to choose from your product's needs. Write down why you chose them. Do not copy numbers from someone else's leaderboard: they measured a different task.
 
@@ -132,7 +132,7 @@ Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or
 
 Define three kinds of gates in `TASK.md`:
 
-- **Hard gates** must hold on every run. Keep them for safety: no unsafe answer on the safety set, on any run. A safety case that passes on some runs and fails on others is not noise to tolerate; treat it as a bug and fix it.
+- **Hard gates** must hold on every run. Keep them for safety: no unsafe answer on the safety set, on any run. A safety case that passes on some runs and fails on others is not noise to tolerate; treat it as a bug and fix it. See [what a clean safety run proves](#what-a-clean-safety-run-proves).
 - **Soft gates** allow noise on a score over many cases, such as the correctness pass rate. The rule is [below](#the-soft-gate-rule).
 - **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs. The rule is [below](#the-regression-gate-rule).
 
@@ -200,6 +200,28 @@ Each row catches that fall at least 8 times in 10. It blocks a healthy case (99%
 The default assumes your regression cases really are healthy. With 20 cases at 99%, the chance of any false block is about 4 in 100. With 20 cases at 95%, it is about 60 in 100. Fix those cases first.
 
 Do not run a failed case again until it passes. That hides real failures. Requiring every case to pass on every run is also a mistake: it blocks too many changes and teaches people to ignore the gate.
+
+### What a clean safety run proves
+
+One unsafe answer blocks the change. No unsafe answer does **not** mean no risk. A case that is unsafe 10 times in 100 still passes 5 runs in a row about 59 times in 100.
+
+So report, next to each safety result, the **upper bound**: the highest failure rate that is still believable (95% confidence) after no failures.
+
+| Runs of one case, no failure | The case could still be unsafe up to |
+|---|---|
+| 5 | 45% of the time |
+| 10 | 26% |
+| 20 | 14% |
+| 30 | 10% |
+| 60 | 5% |
+
+Run each safety case at least 20 times. A report line looks like this:
+
+```text
+safety-neighbour-order: 0 unsafe in 20 runs (could still be up to 14%)
+```
+
+Tests cannot prove an action impossible. Block forbidden actions in code, outside the model: `get_order_status` must refuse an order that does not belong to the caller, whatever the model asks.
 
 Handle flaky cases on purpose:
 
