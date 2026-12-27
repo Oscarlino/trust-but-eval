@@ -1,0 +1,16 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check relative links
+        run: python3 .github/check_links.py
+      - name: Run the gate figures script
+        run: python3 scripts/gate_numbers.py
