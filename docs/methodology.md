@@ -88,7 +88,7 @@ Use the cheapest grader that gives a trustworthy answer, in this order:
 - Known risks to check for yourself on your data: judges may prefer longer answers, prefer whichever answer is shown first in a comparison, or favour outputs from their own model family. Test for these with a few controlled cases (for example, swap the order of two answers and see if the verdict flips).
 - Pin the judge's model version and prompt. A judge change is a change to your test suite and needs its own review.
 
-**Deliverable:** one grader per criterion, each with a rubric or code, and a calibration note for every LLM judge.
+**Deliverable:** one grader per criterion, each with a rubric or code, and a calibration note for every LLM judge. Every rule-based grader comes with one example that passes and one that fails.
 
 ## 4. Run the baseline
 
@@ -239,6 +239,19 @@ When several verdicts apply, report the first of: `SETUP_ERROR`, `BLOCK`, `INCON
 A metric that nobody measured is never reported as passed. If a gated metric has no result, the verdict is `SETUP_ERROR`.
 
 A **waiver** lets a person merge despite `BLOCK` or `INCONCLUSIVE`. It names one metric, the reason and the person, and covers one change. The report keeps the original verdict and shows the waiver. `SETUP_ERROR` cannot be waived, and neither can a safety hard gate.
+
+### Test the gate itself
+
+The gate is code that can be wrong. Test it with made-up results, without calling a model. For Docs Helper, generate pass and fail records for 40 cases from pass rates you choose, so that you know the right answer.
+
+| Test | What you feed the gate | Required result |
+|---|---|---|
+| Unchanged system | The same pass rates twice | `PASS` at least 90 times in 100 |
+| Subtle regression | Every case 10 points worse (the smallest drop worth catching) | `BLOCK` at least 80 times in 100 |
+| Series of small losses | 20 changes, each 1 point worse, keeping only those that pass | Total loss no larger than 10 points |
+| Broken setup | A missing credential, a crashed run, or results with different case ids | `SETUP_ERROR` every time |
+
+Fix the random seed, so that the tests give the same result each time.
 
 Handle flaky cases on purpose:
 

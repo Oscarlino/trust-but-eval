@@ -2,7 +2,7 @@
 
 # Quality criteria catalogue
 
-Each criterion lists what it measures, how to measure it, a pass and a fail example from [Docs Helper](running-example.md), and the pitfall that most often fools people. Pick the criteria that matter for your task; you do not need all of them on day one.
+Each criterion lists what it measures, how to measure it, a pass and a fail example from [Docs Helper](running-example.md), and the pitfall that most often fools people. Pick the criteria that matter for your task; you do not need all of them on day one. When you write a rule-based grader for one, keep one passing and one failing example with it, and test the grader on both.
 
 ## Correctness
 
