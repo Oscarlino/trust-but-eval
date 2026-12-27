@@ -51,7 +51,7 @@ The README and the pages in `docs/`: vocabulary, methodology, criteria catalogue
 - **Actions:**
   - [ ] Check each source marked *to verify* in [sources](sources.md) exists and says what the text claims.
   - [ ] Remove the mark, or fix or remove the entry.
-  - [ ] Update [the interactive map](sources.html) to match.
+  - [ ] Update [the interactive map](sources-map.html) to match.
 - **Done when:** no unchecked *to verify* mark is left.
 
 ### M3. Guide challenged by outside readers
