@@ -1,0 +1,4 @@
+# GitHub Pages settings. They do not affect how files look on GitHub itself.
+# Pages skips CONTRIBUTING.md unless it is listed here.
+include:
+  - CONTRIBUTING.md

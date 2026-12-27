@@ -1,0 +1,25 @@
+<!-- GitHub Pages does not draw Mermaid diagrams, so load Mermaid on pages that contain one.
+     When you change the version, update the integrity hash too. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var blocks = document.querySelectorAll("pre > code.language-mermaid");
+  if (!blocks.length) return;
+  var s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js";
+  s.integrity = "sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F";
+  s.crossOrigin = "anonymous";
+  s.referrerPolicy = "no-referrer";
+  s.onload = function () {
+    blocks.forEach(function (code) {
+      var div = document.createElement("div");
+      div.className = "mermaid";
+      div.style.overflowX = "auto";
+      div.textContent = code.textContent;
+      code.parentNode.replaceWith(div);
+    });
+    mermaid.initialize({ startOnLoad: false, flowchart: { useMaxWidth: false } });
+    mermaid.run();
+  };
+  document.head.appendChild(s);
+});
+</script>
