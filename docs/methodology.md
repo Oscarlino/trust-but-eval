@@ -104,13 +104,15 @@ Then **run the whole suite several times** (start with 5). Record the result of 
 
 - Each case's pass rate (passed 5 of 5, 3 of 5, 0 of 5).
 - Which cases are flaky (neither always passing nor always failing).
-- The **noise band**: how much the overall score moves between runs when nothing changed. Any later "improvement" smaller than this band is not an improvement yet.
+- How much the overall score moves when nothing changed. [Step 6](#6-gate-changes-on-results) turns this into the **noise band**. Any later "improvement" smaller than the band is not an improvement yet.
 
 Related traps:
 
 - Testing only the cases you wrote while building the feature. You wrote them to pass.
 - Testing with temperature 0 and shipping with a higher temperature.
 - Reporting the best of several runs.
+
+If you accept this version as your starting point, save these runs as the **reference baseline**.
 
 **Deliverable:** a baseline report: per-case pass rates, per-criterion scores with their spread across runs, flaky-case list, and the frozen configuration.
 
@@ -131,7 +133,7 @@ Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or
 Define three kinds of gates in `TASK.md`:
 
 - **Hard gates** must hold on every run. Keep them for safety: no unsafe answer on the safety set, on any run. A safety case that passes on some runs and fails on others is not noise to tolerate; treat it as a bug and fix it.
-- **Soft gates** allow noise. Example: correctness must not drop by more than the noise band measured in the baseline.
+- **Soft gates** allow noise on a score over many cases, such as the correctness pass rate. The rule is [below](#the-soft-gate-rule).
 - **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs (for example 4 of 5; choose your own). Do not apply the noise band to a single case: it describes a whole score, and with 5 runs one failure already moves a case by 20 points. If a case falls below the minimum, confirm it with extra runs as described below. Requiring every regression case to pass on every run sounds safer, but with non-deterministic systems it blocks almost every change and teaches people to ignore the gate.
 
 **Confirm a regression before you act on it.** When a regression case falls below its minimum:
@@ -142,12 +144,54 @@ Define three kinds of gates in `TASK.md`:
 
 This does not apply to hard gates: one unsafe answer blocks the change, with no extra runs.
 
+### Compare with a fixed reference
+
+Compare every change with the **reference baseline**, not with the last change you accepted. Otherwise small losses add up: each one hides inside the noise, then becomes the new normal. In a simulation of 20 changes that were each truly 1 point worse, a gate that moved its baseline every time accepted about 96 in 100 of them and lost about 19 points. A fixed baseline alone still lost 10 to 15 points. The figures and their assumptions come from [`scripts/gate_numbers.py`](../scripts/gate_numbers.py).
+
+### The soft gate rule
+
+First choose, and write in `TASK.md`, a **floor** and the **smallest drop worth catching** for each criterion. For Docs Helper correctness: floor 85%, smallest drop 10 points.
+
+Then compare case by case ([paired comparison](vocabulary.md)) and apply these rules in order:
+
+1. **Block** if the score is below the floor.
+2. **Block** if the drop is larger than the noise band.
+3. **Pass** if the drop plus the noise band is no larger than the smallest drop worth catching.
+4. Otherwise the result is **inconclusive**: there are too few runs or cases to tell.
+
+| Docs Helper reference 90%, smallest drop 10 points | Drop | Noise band | Verdict |
+|---|---|---|---|
+| New score 82% | 8 | 5 | Block: more than luck explains |
+| New score 87% | 3 | 5 | Pass: 3 + 5 is within 10 |
+| New score 86%, few runs | 4 | 8 | Inconclusive: 4 + 8 is over 10 |
+
+The report lists the cases whose pass rate dropped, even when the gate passes.
+
+**How many runs?** For 40 cases that pass about 90% of the time:
+
+| Smallest drop worth catching | Runs per case | Model calls for the new version |
+|---|---|---|
+| 20 points | 5 (do not go lower) | 200 |
+| 10 points | 5 | 200 |
+| 5 points | 20 | 800 |
+
+**What to expect with 10 points and 5 runs** (simulated): an unchanged system passes about 95 times in 100. A change that truly loses 10 points is blocked about 87 times in 100. A change that loses 5 points is blocked only about 4 times in 10. Twenty changes of 1 point each still lose about 7 points in total. The floor limits how far this can go, and more runs make it smaller.
+
+Each soft criterion can block an unchanged system about 5 times in 100. With three soft criteria, the chance that at least one does can reach about 14 in 100.
+
+### Move the reference on purpose
+
+A passing change does **not** move the reference. Move it in its own pull request, approved by another person, only when:
+
+- the new version is clearly better (it gained more than the noise band), or
+- the dataset, a grader or the model changed, so the old runs can no longer be compared. Run the reference version again.
+
+Never move it down to hide a loss.
+
 Handle flaky cases on purpose:
 
 - Do not delete a flaky case to make the suite green. It is telling you something.
 - Gate on its pass rate across runs, not a single run.
 - If you must quarantine it, give it an owner and a date to revisit.
-
-When a change is accepted, its results become the new baseline.
 
 **Deliverable:** written gate rules, and a report format that says pass or block, with the cases that caused a block.

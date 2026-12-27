@@ -21,7 +21,7 @@ flowchart LR
     A[1. Define task<br/>and criteria] --> B[2. Build dataset] --> C[3. Choose graders] --> D[4. Run baseline<br/>several times]
     D --> E[5. Iterate] --> F{6. Gate}
     F -- block --> E
-    F -- pass: new baseline --> E
+    F -- pass --> E
     F -. new bug becomes a case .-> B
 ```
 
