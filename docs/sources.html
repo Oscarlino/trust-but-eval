@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eval Metro: sources for Trust but Eval</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#15203b;--soft:#56607a;--rule:#d5dae5;--sign:#15203b;--sign-ink:#fff;--hit:#ffd23f;--hit-ink:#15203b;
+--l1:#0067b1;--l2:#b8441f;--l3:#00796b;--l4:#8a3ea8;--l5:#c2185b;--l6:#5d6470}
+@media(prefers-color-scheme:dark){:root{--bg:#10172a;--ink:#edf1fa;--soft:#a9b3cb;--rule:#34405e;--sign:#070c19;
+--l1:#4aa8ee;--l2:#f0855f;--l3:#3dbfae;--l4:#c98be2;--l5:#f277a6;--l6:#a7afbd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{background:var(--sign);color:var(--sign-ink);padding:32px 0}
+h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.25rem);line-height:1.05;letter-spacing:-.025em}
+header p{margin:0;max-width:62ch}
+header a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--l1);outline-offset:3px}
+.plan{padding:28px 0 20px;border-bottom:1px solid var(--rule)}
+h2{margin:0 0 12px;font-size:1.25rem;line-height:1.25}
+.trips{display:flex;flex-wrap:wrap;gap:8px}
+.trips button,.act{background:none;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;text-align:left;min-height:44px}
+.trips button:hover,.act:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.trips button[aria-pressed=true]{background:var(--hit);color:var(--hit-ink);border-color:var(--hit)}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}
+.status p{margin:0}
+#say{color:var(--soft);flex:1 1 300px}
+progress{width:140px;height:10px;accent-color:var(--l3);vertical-align:middle;margin-right:8px}
+.line{--c:var(--l1);padding:24px 0 8px}
+.line h2{display:flex;align-items:center;gap:12px}
+.no{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:var(--bg);font-weight:700;font-size:1.1rem}
+ol{list-style:none;margin:0;padding:0;display:flex}
+li{flex:0 0 14.28%;position:relative}
+li:not(:last-child)::before{content:"";position:absolute;top:19px;left:20px;width:100%;height:8px;background:var(--c)}
+.st{position:relative;display:block;width:100%;border:0;background:none;padding:8px 12px 12px 4px;text-align:left;border-radius:6px}
+.dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);border:5px solid var(--c);font-weight:700;font-size:.9rem;line-height:1;transition:transform .15s}
+.st:hover .dot{transform:scale(1.15)}
+.st:hover b{text-decoration:underline}
+.st b{display:block;margin-top:8px;font-size:.95rem;line-height:1.25}
+.st small{display:block;color:var(--soft);font-size:.82rem;line-height:1.35;margin-top:2px}
+.read .dot{background:var(--c);color:var(--bg)}
+.trip .dot{border-color:color-mix(in srgb,var(--c) 40%,var(--bg))}.trip .read .dot{background:color-mix(in srgb,var(--c) 40%,var(--bg))}.trip .st b{color:var(--soft)}
+.trip .on .dot{border-color:var(--c);background:var(--hit);color:var(--hit-ink);transform:scale(1.2)}
+.trip .on b{color:var(--ink)}
+footer{margin:28px 0 40px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft)}
+footer a{color:var(--ink)}
+dialog{--c:var(--l1);width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#070c19b3}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--c);color:var(--bg);padding:8px 8px 8px 24px;font-weight:700}
+.top button{border:0;background:none;min-width:44px;min-height:44px;font-size:1.5rem;line-height:1}
+.top :focus-visible{outline-color:var(--bg);outline-offset:-4px}
+.body{padding:20px 24px 24px}
+.body h3{margin:0;font-size:1.45rem;line-height:1.2;text-wrap:balance}
+.body p{margin:12px 0 0}
+.meta{color:var(--soft)}
+#care{border-top:1px solid var(--rule);padding-top:12px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.go a{background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 14px;text-decoration:none;font-weight:700}
+.go a:hover{text-decoration:underline}
+@media(max-width:900px){
+ .wrap{padding:0 16px}
+ ol{display:block}
+ li:not(:last-child)::before{top:20px;left:15px;width:8px;height:100%}
+ .st{display:grid;grid-template-columns:30px 1fr;column-gap:14px;padding:8px 4px 14px}
+ .dot{grid-row:1/3}
+ .st b{margin-top:4px}.st small{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The Eval Metro</h1>
+<p>Six lines, 30 stations. Each station is an article, a paper or a tool about testing AI systems. Pick a problem to get a route, or get off wherever you like.</p>
+</div></header>
+<main class="wrap">
+<section class="plan" aria-labelledby="q">
+<h2 id="q">What brings you here?</h2>
+<div class="trips" id="trips"></div>
+<div class="status">
+<p><progress id="bar" max="30" value="0" aria-label="Stations visited"></progress><span id="count"></span></p>
+<button class="act" id="rand">Take me somewhere random</button>
+<button class="act" id="start" hidden>Start this route</button>
+<p id="say" role="status"></p>
+</div>
+</section>
+<div id="map"></div>
+<noscript><p>This map needs JavaScript. The same list is in <a href="sources.md">sources.md</a>.</p></noscript>
+<footer>
+<p>Every source marked “to verify” still needs a check by a second maintainer. A station on the map is not an endorsement. The reference list is <a href="sources.md">sources.md</a>; if the two differ, trust that one. Your visited stations are saved only in this browser.</p>
+</footer>
+</main>
+<dialog id="dlg" aria-labelledby="t">
+<div class="top"><span id="ln"></span><button id="x" aria-label="Close">×</button></div>
+<div class="body">
+<h3 id="t"></h3><p class="meta" id="m"></p><p id="d"></p><p id="care"></p>
+<div class="go" id="go"></div>
+</div>
+</dialog>
+<script>
+const LINES = [
+ {
+  "name": "Introductions and practice",
+  "stops": [
+   {
+    "short": "AI Evals Explained",
+    "title": "AI Evals Explained",
+    "by": "Priyanka Vergadia, 2026",
+    "desc": "A beginner's overview: golden datasets, code checks and LLM judges, evals on pull requests, and evals on live traffic.",
+    "care": "It cites no sources, so treat its numbers as the author's advice, not as evidence.",
+    "url": "https://priyankavergadia.substack.com/p/ai-evals-explained",
+    "links": [
+     [
+      "AI Evals Explained",
+      "https://priyankavergadia.substack.com/p/ai-evals-explained"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Demystifying evals",
+    "title": "Demystifying evals for AI agents",
+    "by": "Anthropic, 2026",
+    "desc": "Start from real failures, combine three kinds of graders, run several trials, and grade the outcome rather than a fixed sequence of tool calls.",
+    "care": "Published by a model vendor.",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "links": [
+     [
+      "Demystifying evals for AI agents",
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Your AI Product Needs Evals",
+    "title": "Your AI Product Needs Evals",
+    "by": "Hamel Husain, 2024",
+    "desc": "Three levels of evaluation: assertions on every change, human and model review of traces, then A/B tests.",
+    "care": "",
+    "url": "https://hamel.dev/blog/posts/evals/",
+    "links": [
+     [
+      "Your AI Product Needs Evals",
+      "https://hamel.dev/blog/posts/evals/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Evals FAQ",
+    "title": "AI Evals: Everything You Need to Know",
+    "by": "Hamel Husain and Shreya Shankar, 2026",
+    "desc": "A long FAQ that puts error analysis before infrastructure. Supports \"read failures before changing anything\" in step 5 of the methodology.",
+    "care": "Only partly read when this entry was written.",
+    "url": "https://hamel.dev/blog/posts/evals-faq/",
+    "links": [
+     [
+      "AI Evals: Everything You Need to Know",
+      "https://hamel.dev/blog/posts/evals-faq/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Evaluation best practices",
+    "title": "Evaluation best practices",
+    "by": "OpenAI documentation",
+    "desc": "Building a dataset from production, expert-written, edge and adversarial cases, and calibrating automated graders against people.",
+    "care": "Published by a model vendor.",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "links": [
+     [
+      "Evaluation best practices",
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ },
+ {
+  "name": "From software testing to evals",
+  "stops": [
+   {
+    "short": "Eradicating Non-Determinism",
+    "title": "Eradicating Non-Determinism in Tests",
+    "by": "Martin Fowler, 2011",
+    "desc": "The classic article on flaky tests: isolation, quarantine and fixing them quickly.",
+    "care": "It is about ordinary software, where flakiness is a defect to remove. In evals, some variation is expected and measured; see From QA to evals.",
+    "url": "https://martinfowler.com/articles/nonDeterminism.html",
+    "links": [
+     [
+      "Eradicating Non-Determinism in Tests",
+      "https://martinfowler.com/articles/nonDeterminism.html"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "CheckList",
+    "title": "Beyond Accuracy: Behavioral Testing of NLP models with CheckList",
+    "by": "Ribeiro et al., 2020",
+    "desc": "Applies behavioural testing from software engineering to language models. Useful for finding test ideas by capability.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2005.04118",
+    "links": [
+     [
+      "Beyond Accuracy: Behavioral Testing of NLP models with CheckList",
+      "https://arxiv.org/abs/2005.04118"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Testing LLM software",
+    "title": "Challenges in Testing Large Language Model Based Software",
+    "by": "Dobslaw et al., 2025",
+    "desc": "A taxonomy of test case design that separates atomic checks from aggregated ones.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2503.00481",
+    "links": [
+     [
+      "Challenges in Testing Large Language Model Based Software",
+      "https://arxiv.org/abs/2503.00481"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "AgentAssay",
+    "title": "AgentAssay",
+    "by": "Bhardwaj, 2026",
+    "desc": "Regression testing for agents with a third verdict, \"inconclusive\".",
+    "care": "A single-author preprint that evaluates its own framework.",
+    "url": "https://arxiv.org/abs/2603.02601",
+    "links": [
+     [
+      "AgentAssay",
+      "https://arxiv.org/abs/2603.02601"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ },
+ {
+  "name": "Repeated runs, noise and statistics",
+  "stops": [
+   {
+    "short": "Statistical approach",
+    "title": "A statistical approach to model evaluations",
+    "by": "Anthropic; Miller, 2024",
+    "desc": "Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in step 4 of the methodology and to open question 3 of the roadmap.",
+    "care": "",
+    "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+    "links": [
+     [
+      "A statistical approach to model evaluations",
+      "https://www.anthropic.com/research/statistical-approach-to-model-evals"
+     ],
+     [
+      "Adding Error Bars to Evals",
+      "https://arxiv.org/abs/2411.00640"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Non-Determinism of LLMs",
+    "title": "Non-Determinism of \"Deterministic\" LLM Settings",
+    "by": "Atil et al., 2024",
+    "desc": "Reports that results vary between runs even when models are configured to be deterministic. A reason to repeat runs at temperature 0 too.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2408.04667",
+    "links": [
+     [
+      "Non-Determinism of \"Deterministic\" LLM Settings",
+      "https://arxiv.org/abs/2408.04667"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Agent Reliability",
+    "title": "Towards a Science of AI Agent Reliability",
+    "by": "Rabanser et al., 2026",
+    "desc": "Argues that a single success score hides problems, and measures consistency, robustness, predictability and safety separately. Close to our criteria catalogue.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2602.16666",
+    "links": [
+     [
+      "Towards a Science of AI Agent Reliability",
+      "https://arxiv.org/abs/2602.16666"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ },
+ {
+  "name": "LLM judges",
+  "stops": [
+   {
+    "short": "MT-Bench",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "by": "Zheng et al., 2023",
+    "desc": "Examines where LLM judges agree with people, and their position, verbosity and self-enhancement biases. These are the risks listed in step 3 of the methodology.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "links": [
+     [
+      "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "https://arxiv.org/abs/2306.05685"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Not Fair Evaluators",
+    "title": "Large Language Models are not Fair Evaluators",
+    "by": "Wang et al., 2023",
+    "desc": "Shows that swapping the order of two answers can change a judge's ranking, and proposes ways to reduce the effect.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2305.17926",
+    "links": [
+     [
+      "Large Language Models are not Fair Evaluators",
+      "https://arxiv.org/abs/2305.17926"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Own Generations",
+    "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+    "by": "Panickssery et al., 2024",
+    "desc": "Studies why a judge may prefer its own outputs.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2404.13076",
+    "links": [
+     [
+      "LLM Evaluators Recognize and Favor Their Own Generations",
+      "https://arxiv.org/abs/2404.13076"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Human Judges?",
+    "title": "LLMs instead of Human Judges?",
+    "by": "Bavaresco et al., 2024",
+    "desc": "Compares LLM judges with human annotations across 20 datasets and concludes that judges should be validated against people before use.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2406.18403",
+    "links": [
+     [
+      "LLMs instead of Human Judges?",
+      "https://arxiv.org/abs/2406.18403"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Validate the Validators",
+    "title": "Who Validates the Validators?",
+    "by": "Shankar et al., 2024",
+    "desc": "Describes \"criteria drift\": grading outputs changes how people define the criteria. Expect your first rubric to change.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "links": [
+     [
+      "Who Validates the Validators?",
+      "https://arxiv.org/abs/2404.12272"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "LLM-as-a-Judge guide",
+    "title": "Using LLM-as-a-Judge For Evaluation",
+    "by": "Hamel Husain, 2024, updated 2026",
+    "desc": "A practical method: one domain expert, pass/fail labels with written critiques, then adjusting the judge to match. Relevant to open question 4 of the roadmap.",
+    "care": "Only partly read when this entry was written.",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "links": [
+     [
+      "Using LLM-as-a-Judge For Evaluation",
+      "https://hamel.dev/blog/posts/llm-judge/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "LLM-Evaluators review",
+    "title": "Evaluating the Effectiveness of LLM-Evaluators",
+    "by": "Eugene Yan, 2024",
+    "desc": "A literature review that helps you choose between direct scoring, pairwise comparison and comparison to a reference.",
+    "care": "Only partly read when this entry was written.",
+    "url": "https://eugeneyan.com/writing/llm-evaluators/",
+    "links": [
+     [
+      "Evaluating the Effectiveness of LLM-Evaluators",
+      "https://eugeneyan.com/writing/llm-evaluators/"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ },
+ {
+  "name": "Agents, retrieval, robustness and safety",
+  "stops": [
+   {
+    "short": "τ-bench",
+    "title": "τ-bench",
+    "by": "Yao et al., 2024",
+    "desc": "A benchmark of agents that use tools while talking to a simulated user, close to our running example. It grades the final database state and proposes the pass^k metric.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "links": [
+     [
+      "τ-bench",
+      "https://arxiv.org/abs/2406.12045"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Agent evaluation survey",
+    "title": "Survey on Evaluation of LLM-based Agents",
+    "by": "Yehudai et al., 2025",
+    "desc": "A map of agent benchmarks and evaluation frameworks. Use it to look things up, not as a first read.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2503.16416",
+    "links": [
+     [
+      "Survey on Evaluation of LLM-based Agents",
+      "https://arxiv.org/abs/2503.16416"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Ragas (paper)",
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "by": "Es et al., 2023",
+    "desc": "Separates the quality of retrieval from the faithfulness of the answer. Relevant to groundedness.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "links": [
+     [
+      "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "https://arxiv.org/abs/2309.15217"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Prompt formatting",
+    "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+    "by": "Sclar et al., 2023",
+    "desc": "Shows that prompt formatting alone can move results. Relevant to robustness.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2310.11324",
+    "links": [
+     [
+      "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+      "https://arxiv.org/abs/2310.11324"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Indirect injection",
+    "title": "Not what you've signed up for",
+    "by": "Greshake et al., 2023",
+    "desc": "Describes indirect prompt injection: hostile instructions placed in data the system retrieves.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2302.12173",
+    "links": [
+     [
+      "Not what you've signed up for",
+      "https://arxiv.org/abs/2302.12173"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "AgentDojo",
+    "title": "AgentDojo",
+    "by": "Debenedetti et al., 2024",
+    "desc": "An environment for testing prompt injection against agents that use tools. A source of ideas for safety cases.",
+    "care": "",
+    "url": "https://arxiv.org/abs/2406.13352",
+    "links": [
+     [
+      "AgentDojo",
+      "https://arxiv.org/abs/2406.13352"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "OWASP Top 10",
+    "title": "OWASP Top 10 for LLM Applications 2026",
+    "by": "OWASP",
+    "desc": "A list of security risks to turn into adversarial cases.",
+    "care": "It lists risks, not ways to evaluate them.",
+    "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    "links": [
+     [
+      "OWASP Top 10 for LLM Applications 2026",
+      "https://genai.owasp.org/top-10-for-llm-applications-2026/"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ },
+ {
+  "name": "Tools",
+  "stops": [
+   {
+    "short": "DeepEval",
+    "title": "DeepEval",
+    "by": "Tool",
+    "desc": "Open-source framework (Apache 2.0) that plugs into Pytest, so it feels familiar to a software tester. Its documentation is also a useful catalogue of metrics for agents, retrieval and conversations.",
+    "care": "The site promotes a hosted platform, Confident AI. Most built-in metrics use an LLM judge, and the documented default pass threshold is 0.5. Calibrate the judge and choose your own threshold.",
+    "url": "https://deepeval.com/",
+    "links": [
+     [
+      "DeepEval",
+      "https://deepeval.com/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Inspect",
+    "title": "Inspect",
+    "by": "Tool",
+    "desc": "Open-source Python framework from the UK AI Security Institute and Meridian Labs. An eval is a dataset, a solver and a scorer, which makes it a useful comparison for our architecture.",
+    "care": "",
+    "url": "https://inspect.aisi.org.uk/",
+    "links": [
+     [
+      "Inspect",
+      "https://inspect.aisi.org.uk/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Promptfoo",
+    "title": "Promptfoo",
+    "by": "Tool",
+    "desc": "Open-source command-line tool and library that runs prompts, models and retrieval pipelines against test cases.",
+    "care": "Published by a company.",
+    "url": "https://www.promptfoo.dev/docs/intro/",
+    "links": [
+     [
+      "Promptfoo",
+      "https://www.promptfoo.dev/docs/intro/"
+     ]
+    ],
+    "verify": true
+   },
+   {
+    "short": "Ragas (library)",
+    "title": "Ragas",
+    "by": "Tool",
+    "desc": "Library for LLM-based metrics and experiments, related to the Ragas paper above.",
+    "care": "The documentation also promotes consulting services.",
+    "url": "https://docs.ragas.io/en/stable/",
+    "links": [
+     [
+      "Ragas",
+      "https://docs.ragas.io/en/stable/"
+     ]
+    ],
+    "verify": true
+   }
+  ]
+ }
+];
+const TRIPS = [
+ ["I don't know where to start", ["Demystifying evals","Your AI Product Needs Evals","Statistical approach"]],
+ ["I come from software testing", ["Eradicating Non-Determinism","CheckList","Testing LLM software","AgentAssay"]],
+ ["It passes 3 times out of 5", ["Non-Determinism of LLMs","Agent Reliability","τ-bench"]],
+ ["The score moved. Is it real?", ["Statistical approach","Prompt formatting","AgentAssay"]],
+ ["Can I trust my LLM judge?", ["LLM-as-a-Judge guide","MT-Bench","Not Fair Evaluators","Own Generations","Validate the Validators"]],
+ ["My bot makes things up", ["Ragas (paper)","LLM-Evaluators review","DeepEval"]],
+ ["A document hijacked my agent", ["Indirect injection","AgentDojo","OWASP Top 10"]]
+];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const all = LINES.flatMap((l, i) => l.stops.map(s => Object.assign(s, {line: i})));
+const by = Object.fromEntries(all.map(s => [s.short, s]));
+const KEY = "trust-but-eval-visited";
+let seen = new Set(), trip = null;
+try { seen = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+
+LINES.forEach((l, i) => {
+  const sec = el("section", "line"); sec.style.setProperty("--c", `var(--l${i + 1})`);
+  const h = el("h2"); h.append(el("span", "no", String(i + 1)), l.name);
+  const ol = el("ol");
+  l.stops.forEach(s => {
+    const li = el("li"), b = el("button", "st");
+    s.dot = el("span", "dot"); s.dot.setAttribute("aria-hidden", "true");
+    s.note = el("small", "", s.by);
+    b.append(s.dot, el("b", "", s.short), s.note);
+    b.onclick = () => open(s);
+    s.btn = b; li.append(b); ol.append(li);
+  });
+  sec.append(h, ol); $("map").append(sec);
+});
+TRIPS.forEach(t => {
+  const b = el("button", "", t[0]); b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { trip = trip === t ? null : t; draw(); };
+  t.btn = b; $("trips").append(b);
+});
+function draw() {
+  document.body.classList.toggle("trip", !!trip);
+  TRIPS.forEach(t => t.btn.setAttribute("aria-pressed", String(t === trip)));
+  all.forEach(s => {
+    const n = trip ? trip[1].indexOf(s.short) : -1, r = seen.has(s.url);
+    s.btn.classList.toggle("on", n >= 0); s.btn.classList.toggle("read", r);
+    s.dot.textContent = n >= 0 ? n + 1 : r ? "✓" : "";
+    s.note.textContent = s.by + (r ? " · visited" : "");
+  });
+  const v = all.filter(s => seen.has(s.url)).length;
+  $("bar").value = v; $("count").textContent = `${v} of ${all.length} visited`;
+  $("start").hidden = !trip;
+  $("say").textContent = trip ? "Your route: " + trip[1].join(", then ") + "."
+    : v === all.length ? "End of the line. You have visited every station." : "";
+}
+function open(s) {
+  $("dlg").style.setProperty("--c", `var(--l${s.line + 1})`);
+  $("ln").textContent = `Line ${s.line + 1}: ${LINES[s.line].name}`;
+  $("t").textContent = s.title; $("m").textContent = s.by + (s.verify ? " · to verify" : "");
+  $("d").textContent = s.desc; $("care").textContent = s.care ? "Careful: " + s.care : ""; $("care").hidden = !s.care;
+  const go = $("go"); go.replaceChildren();
+  s.links.forEach(([name, url]) => {
+    const a = el("a", "", s.links.length > 1 ? "Open: " + name : "Open the source");
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; go.append(a);
+  });
+  const r = el("button", "act");
+  const label = () => r.textContent = seen.has(s.url) ? "Mark as not visited" : "Mark as visited";
+  label();
+  r.onclick = () => { seen.has(s.url) ? seen.delete(s.url) : seen.add(s.url);
+    try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch {} label(); draw(); };
+  go.append(r);
+  const n = trip ? trip[1].indexOf(s.short) : -1;
+  if (n >= 0 && n < trip[1].length - 1) {
+    const nx = by[trip[1][n + 1]], b = el("button", "act", "Next stop: " + nx.short);
+    b.onclick = () => open(nx); go.append(b);
+  }
+  if (!$("dlg").open) $("dlg").showModal();
+  $("dlg").scrollTop = 0;
+}
+$("start").onclick = () => open(by[trip[1][0]]);
+$("x").onclick = () => $("dlg").close();
+$("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
+$("rand").onclick = () => { const left = all.filter(s => !seen.has(s.url)), p = left.length ? left : all; open(p[Math.floor(Math.random() * p.length)]); };
+draw();
+</script>
+</body>
+</html>
