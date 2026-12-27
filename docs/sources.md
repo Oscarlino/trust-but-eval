@@ -63,6 +63,7 @@ Listed as illustrative examples, in alphabetical order. This guide does not reco
 
 - **[DeepEval](https://deepeval.com/)** (*to verify*). Open-source framework (Apache 2.0) that plugs into Pytest, so it feels familiar to a software tester. Its documentation is also a useful catalogue of metrics for agents, retrieval and conversations. **Careful:** the site promotes a hosted platform, Confident AI. Most built-in metrics use an LLM judge, and the documented default pass threshold is 0.5. Calibrate the judge and choose your own threshold.
 - **[Inspect](https://inspect.aisi.org.uk/)** (*to verify*). Open-source Python framework from the UK AI Security Institute and Meridian Labs. An eval is a dataset, a solver and a scorer, which makes it a useful comparison for our [architecture](architecture.md).
+- **[llmci](https://pypi.org/project/llmci/)** (*to verify*). Command-line tool that compares evals with a saved baseline, with repeated samples and a significance setting. It overlaps with our planned gate. **Careful:** one maintainer and marked beta on its package page. That page does not say it reads other tools' results.
 - **[Promptfoo](https://www.promptfoo.dev/docs/intro/)** (*to verify*). Open-source command-line tool and library that runs prompts, models and retrieval pipelines against test cases. **Careful:** published by a company.
 - **[Ragas](https://docs.ragas.io/en/stable/)** (*to verify*). Library for LLM-based metrics and experiments, related to the Ragas paper above. **Careful:** the documentation also promotes consulting services.
 

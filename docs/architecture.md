@@ -2,45 +2,46 @@
 
 # Proposed architecture
 
-This is the design the Phase 2 harness will follow. It is a sketch, open to change through issues.
+This is the design Phase 2 will follow. It is a sketch, open to change through issues.
+
+Phase 2 does not rebuild a runner or graders: existing tools already have them (see [Tools](sources.md#tools)). It adds what carries across tools: a case format, a result format and the [gate](methodology.md#6-gate-changes-on-results). One existing tool is connected first, through an adapter.
 
 ```text
- dataset (versioned, dev / held-out)
+ cases (versioned, dev / held-out)
         │
         ▼
- runner ── repeats each case N times, records config
+ adapter ── writes the cases in the tool's format
         │
         ▼
- adapter ── one small interface per model or agent stack
+ eval tool ── runs each case N times, records traces, applies graders
         │
         ▼
- system under test ── with stub tools and a pinned retrieval index
+ adapter ── writes the tool's output in our result format
         │
         ▼
- trace store ── every call, argument, result, token count, timing
+ result files ── every case, run, grade, error and the configuration
         │
         ▼
- graders ── rule-based | LLM-as-judge | human queue
+ gate ── compares with the reference result files
         │
         ▼
- report ── per-case, per-criterion, spread across runs
-        │
-        ▼
- gate ── compares to baseline, returns pass or block
+ PASS | BLOCK | INCONCLUSIVE | SETUP_ERROR
 ```
 
 Design choices:
 
-- **The adapter is the only vendor-specific part.** Everything else works on plain data: inputs, traces, verdicts. Adding a new model or framework means writing one adapter.
-- **Graders read traces, not live systems.** You can re-grade old runs with a new grader without paying to re-run the model.
-- **Everything is a file.** Datasets, configs, traces and reports are plain text (planned: JSONL and YAML), so they can be diffed and reviewed in pull requests.
+- **The gate reads result files only.** It never calls a model, so you can test it with made-up results.
+- **The adapter is the only tool-specific part.** Supporting another tool means writing one adapter.
+- **The first adapter is for [Inspect](https://inspect.aisi.org.uk/)** (*to verify*), as an illustration and not as a recommendation. It keeps a score for every run and records errors.
+- **Everything is a file.** Cases, configurations, results and reports are plain text (planned: JSONL and YAML), so they can be diffed and reviewed in pull requests.
 - **Planned language: Python**, since that is what most of the intended readers already use.
 
-Planned repository layout (only `docs/` exists today):
+Planned repository layout (only `docs/` and `scripts/` exist today):
 
 ```text
 docs/            this guide, one page per topic
 examples/
   docs-helper/   TASK.md, dataset, stub tools, graders
-harness/         Phase 2: runner, adapter interface, graders, report, gate
+scripts/         reproduces the figures in the guide (exists today)
+harness/         Phase 2: case format, result format, adapter, gate, report
 ```

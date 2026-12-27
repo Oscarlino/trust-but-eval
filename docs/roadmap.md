@@ -13,9 +13,9 @@ Three phases, split into milestones. A milestone is finished only when its "Done
 | **M3** | Guide challenged by outside readers | M1 | To do |
 | **M4** | Design decisions made | M1 | To do |
 | **M5** | Docs Helper example written | M4 (decisions 1 and 7) | To do |
-| **M6** | Runner records traces | M4 (decisions 1, 2, 5, 7), M5 | To do |
+| **M6** | Results exported | M4 (decisions 1, 5, 7, 8), M5 | To do |
 | **M7** | Graders work | M4 (decision 4), M6 | To do |
-| **M8** | Report and gate work | M4 (decision 3), M7 | To do |
+| **M8** | Report and gate work | M7 | To do |
 | **M9** | A new reader can run it | M8 | To do |
 | **M10** | Go or no-go on Phase 3 | M9 | To do |
 
@@ -28,11 +28,10 @@ flowchart LR
     M1 --> M4[M4 Decisions]
     M4 --> M5[M5 Example]
     M4 --> M6
-    M5 --> M6[M6 Runner]
+    M5 --> M6[M6 Results]
     M6 --> M7[M7 Graders]
     M4 --> M7
     M7 --> M8[M8 Report and gate]
-    M4 --> M8
     M8 --> M9[M9 One command]
     M9 --> M10{M10 Phase 3?}
 ```
@@ -65,19 +64,19 @@ The README and the pages in `docs/`: vocabulary, methodology, criteria catalogue
 
 ## Phase 2: Minimal runnable harness
 
-A small Python harness that implements the [proposed architecture](architecture.md), with no more than it needs, plus one complete example.
+A case format, a result format, a gate and one adapter to an existing tool, as in the [proposed architecture](architecture.md), plus one complete example.
 
 ### M4. Design decisions made
 
 - **Before you start:** M1.
 - **Actions:**
-  - [ ] Give each [open question](#open-questions) from 1 to 5 and 7 an owner.
+  - [ ] Give each [open question](#open-questions) 1, 4, 5, 7 and 8 an owner.
   - [ ] Record each answer in [architecture](architecture.md) or [methodology](methodology.md).
-- **Done when:** questions 1 to 5 and 7 have a written answer. A simple first answer is enough and can change later.
+- **Done when:** questions 1, 4, 5, 7 and 8 have a written answer. A simple first answer is enough and can change later.
 
 ### M5. Docs Helper example written
 
-- **Before you start:** dataset format (question 1) and which model to run against (question 7).
+- **Before you start:** case format (question 1) and which model to run against (question 7).
 - **Actions:**
   - [ ] Write `TASK.md`: task, scope, criteria, pass rules, thresholds, gate rules.
   - [ ] Write a small knowledge base of help articles.
@@ -85,33 +84,34 @@ A small Python harness that implements the [proposed architecture](architecture.
   - [ ] Write a few dozen cases, tagged, with dev and held-out splits.
 - **Done when:** the other maintainer has read every case and agrees with its expected result.
 
-### M6. Runner records traces
+### M6. Results exported
 
-- **Before you start:** M5, and questions 1, 2, 5 and 7.
+- **Before you start:** M5, and questions 1, 5, 7 and 8.
 - **Actions:**
-  - [ ] Define the adapter interface.
-  - [ ] Write one illustrative adapter, clearly marked as an example.
-  - [ ] Run each case N times and record the configuration.
-  - [ ] Store every call, argument, result, token count and timing.
-- **Done when:** one command runs all Docs Helper cases and writes trace files.
+  - [ ] Define the result format.
+  - [ ] Write the adapter for the first tool, marked as illustrative.
+  - [ ] Run each case N times in that tool and record the configuration.
+  - [ ] Keep every call, argument, result, token count and timing that the tool records.
+- **Done when:** one command runs all Docs Helper cases and writes result files.
 
 ### M7. Graders work
 
 - **Before you start:** M6, and question 4.
 - **Actions:**
-  - [ ] Write at least one rule-based grader.
+  - [ ] Write at least one rule-based grader in the tool, with a passing and a failing example.
   - [ ] Write at least one LLM-judge grader with a rubric.
   - [ ] Grade a sample by hand and write the calibration note.
-- **Done when:** stored traces can be graded again without calling the system under test.
+- **Done when:** stored traces can be graded again without calling the system under test, and every rule-based grader passes on its passing example and fails on its failing one.
 
 ### M8. Report and gate work
 
-- **Before you start:** M7, and question 3.
+- **Before you start:** M7.
 - **Actions:**
   - [ ] Report per case and per criterion, with the spread across runs.
-  - [ ] Save a baseline.
-  - [ ] Implement hard, soft and regression gates as in [step 6](methodology.md#6-gate-changes-on-results).
-- **Done when:** the gate returns pass or block and lists the cases that caused a block.
+  - [ ] Save a reference baseline.
+  - [ ] Implement the gates, verdicts and waivers of [step 6](methodology.md#6-gate-changes-on-results), reading result files only.
+  - [ ] Write the [gate tests](methodology.md#test-the-gate-itself).
+- **Done when:** the gate returns one of the four verdicts with its exit code, lists the cases that caused it, and passes all gate tests.
 
 ### M9. A new reader can run it
 
@@ -120,7 +120,7 @@ A small Python harness that implements the [proposed architecture](architecture.
   - [ ] Write setup and run instructions.
   - [ ] Prepare a deliberate bad change the reader can apply.
   - [ ] Ask someone who did not build the harness to follow the instructions from a fresh clone.
-- **Done when:** that person runs one command, gets a baseline report for Docs Helper, applies the bad change and sees the gate block it.
+- **Done when:** that person runs one command, gets a baseline report for Docs Helper, applies the bad change and sees the gate block it, then breaks the setup as the instructions say and gets `SETUP_ERROR`.
 
 ## Phase 3: Fuller harness (only if Phases 1 and 2 are used)
 
@@ -134,7 +134,7 @@ A small Python harness that implements the [proposed architecture](architecture.
 
 Candidate work:
 
-- More adapters and example systems (for example a multi-step agent and a pure extraction task).
+- Adapters for more tools, and more example systems (for example a multi-step agent and a pure extraction task).
 - A human-grading queue and judge-calibration tooling.
 - Automatic generation of robustness variants, with review.
 - Trend reports across many baselines.
@@ -147,10 +147,12 @@ These are unresolved. None has an owner yet. Comments and proposals are welcome 
 
 | # | Question | Blocks |
 |---|---|---|
-| 1 | **Dataset format.** JSONL, YAML, or both? How should expected tool calls with partially flexible arguments be written? | M5, M6 |
-| 2 | **How many repeated runs by default?** Five is a starting guess. Should the harness suggest a number from the observed flakiness instead? | M6 |
-| 3 | **How to set the noise band.** Is the spread of the baseline runs enough, or should the harness use a proper statistical test? Which one is simplest for juniors to understand? How many extra runs are enough to confirm a regression on a single case? | M8 |
+| 1 | **Case format and result format.** JSONL, YAML, or both? How should expected tool calls with partially flexible arguments be written? What must a result file contain so that two runs can be paired? | M5, M6 |
+| 2 | **How many repeated runs by default?** Answered: see the run tables in [step 6](methodology.md#6-gate-changes-on-results). | closed |
+| 3 | **How to set the noise band.** Answered: the shuffle rule in the [vocabulary](vocabulary.md), and fixed run counts for single cases. | closed |
 | 4 | **Judge calibration.** How many human-graded cases are enough to trust a judge on a given rubric, and how should disagreement be reported? | M7 |
 | 5 | **Held-out set hygiene.** How do we make it hard, in tooling, to look at held-out failures by accident? | M6 |
 | 6 | **External benchmarks.** Should the guide point to public benchmarks or papers on LLM evaluation as further reading? Any added must be flagged *to verify*, and no scores should be quoted from memory. | nothing |
 | 7 | **Model for the example.** Does a new reader need their own API key, a local model, or recorded responses to run Docs Helper? | M5, M6 |
+| 8 | **First tool.** The sketch proposes Inspect. Does a short trial confirm that its logs hold what the result format needs? | M6 |
+| 9 | **Retired models.** What should a team do when a hosted model version is withdrawn and the reference cannot be run again? | nothing |
