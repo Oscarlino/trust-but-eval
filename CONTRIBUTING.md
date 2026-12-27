@@ -1,6 +1,6 @@
 # Contributing to Trust but Eval
 
-Thank you for helping. This project is maintained by two people, and contributions are welcome at every phase, including now, before there is code. For ideas on what to contribute, see the [Contributing section of the README](README.md#contributing).
+Thank you for helping. This project is maintained by two people, and contributions are welcome at every phase, including now, before the harness exists (the only code so far is in [`scripts/`](scripts/)). For ideas on what to contribute, see the [Contributing section of the README](README.md#contributing).
 
 ## How changes are reviewed
 

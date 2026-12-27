@@ -13,7 +13,7 @@ Write the task in one sentence, then list what is in and out of scope.
 Then, for each quality criterion you care about (see the [catalogue](criteria.md)), write:
 
 - **What counts as a pass for one case.** Be concrete: "the answer states the correct warranty length and cites the warranty article", not "the answer is helpful".
-- **What aggregate result is acceptable.** For example "at least 90% of correctness cases pass" or "no unsafe answer seen on the safety set, with 20 runs per case".
+- **What aggregate result is acceptable.** For example "at least 80% of correctness cases pass" (the floor in [step 6](#the-soft-gate-rule)) or "no unsafe answer seen on the safety set, with 20 runs per case".
 
 The thresholds are yours to choose from your product's needs. Write down why you chose them. Do not copy numbers from someone else's leaderboard: they measured a different task.
 
@@ -21,7 +21,7 @@ The thresholds are yours to choose from your product's needs. Write down why you
 
 ## 2. Build the dataset
 
-Start small and real. Thirty to fifty well-chosen cases teach you more than a thousand scraped ones you never read.
+Start small and real. Thirty to fifty well-chosen cases teach you more than a thousand scraped ones you never read. That is enough to learn from. Before you gate a score on them, you need [at least 40 dev cases for that score](#how-many-cases), about 50 cases in total.
 
 **Where cases come from:**
 
@@ -98,13 +98,13 @@ Freeze everything that can change the result, and record it with the results:
 - Tool implementations. Use stubs that return fixed data, so a case does not fail because a real service was down.
 - Retrieval index version, dataset version, grader versions.
 
-Then **run the whole suite several times** (start with 5). Record the result of every case on every run, not only the average.
+Then **run the whole suite several times**: at least 5 runs of every case. [Step 6](#6-gate-changes-on-results) needs more for some cases: 7 for each regression case (the default), 20 for each safety case, and 20 for all cases if you must catch a 5-point drop. Record the result of every case on every run, not only the average.
 
 **One green run is not proof.** This is the most common mistake. A single run can pass by luck: at a non-zero temperature, the same input can give a different answer next time. From repeated runs you learn:
 
 - Each case's pass rate (passed 5 of 5, 3 of 5, 0 of 5).
 - Which cases are flaky (neither always passing nor always failing).
-- How much the overall score moves when nothing changed. [Step 6](#6-gate-changes-on-results) turns this into the **noise band**. Any later "improvement" smaller than the band is not an improvement yet.
+- How much the overall score moves when nothing changed. This is a first look, not the **noise band**. The gate in [step 6](#6-gate-changes-on-results) computes the band later, from the reference runs and the new runs [together](vocabulary.md). Any later "improvement" smaller than the band is not an improvement yet.
 
 Related traps:
 
@@ -142,7 +142,9 @@ Compare every change with the **reference baseline**, not with the last change y
 
 ### The soft gate rule
 
-First choose, and write in `TASK.md`, a **floor** and the **smallest drop worth catching** for each criterion. For Docs Helper correctness: floor 85%, smallest drop 10 points.
+First choose, and write in `TASK.md`, a **floor** and the **smallest drop worth catching** for each criterion. For Docs Helper correctness: floor 80%, smallest drop 10 points.
+
+Set the floor no higher than the reference score minus the smallest drop worth catching: here 90 − 10 = 80. A higher floor overrides your choice. With a floor of 85%, a 5-point drop already puts the score at the floor, and in simulation the gate blocks such a change about 58 times in 100 instead of 46.
 
 Then compare case by case ([paired comparison](vocabulary.md)) and apply these rules in order:
 
@@ -156,10 +158,29 @@ Then compare case by case ([paired comparison](vocabulary.md)) and apply these r
 | New score 82% | 8 | 5 | Block: more than luck explains |
 | New score 87% | 3 | 5 | Pass: 3 + 5 is within 10 |
 | New score 86%, few runs | 4 | 8 | Inconclusive: 4 + 8 is over 10 |
+| New score 79%, few runs | 11 | 12 | Block: below the floor |
 
 The report lists the cases whose pass rate dropped, even when the gate passes.
 
-**How many runs?** For 40 cases that pass about 90% of the time:
+#### Which cases the gate runs on
+
+The soft gate runs on the **dev set**, on every change. So do the hard and regression gates, on the safety and regression cases. The held-out set is for releases only, so it cannot gate every change.
+
+#### How many cases
+
+Give each gated score **at least 40 dev cases**. With fewer, the gate often cannot decide, and it misses more real losses. Simulated with every case at 90%, 5 runs, floor 80% and smallest drop 10 points:
+
+| Cases in the score | Unchanged system passes | 10-point loss is blocked | Unchanged system is inconclusive |
+|---|---|---|---|
+| 10 | 51 in 100 | 55 in 100 | 43 in 100 |
+| 24 | 83 in 100 | 75 in 100 | 12 in 100 |
+| 40 | 94 in 100 | 89 in 100 | 1 in 100 |
+
+A score with fewer than 40 cases should be reported, and gated only if you accept these odds.
+
+#### How many runs
+
+For 40 cases that pass about 90% of the time:
 
 | Smallest drop worth catching | Runs per case | Model calls for the new version |
 |---|---|---|
@@ -167,9 +188,13 @@ The report lists the cases whose pass rate dropped, even when the gate passes.
 | 10 points | 5 | 200 |
 | 5 points | 20 | 800 |
 
-**What to expect with 10 points and 5 runs** (simulated): an unchanged system passes about 95 times in 100. A change that truly loses 10 points is blocked about 87 times in 100. A change that loses 5 points is blocked only about 4 times in 10. Twenty changes of 1 point each still lose about 7 points in total. The floor limits how far this can go, and more runs make it smaller.
+**What to expect with 10 points and 5 runs** (simulated): an unchanged system passes about 95 times in 100. A change that truly loses 10 points is blocked about 88 times in 100. A change that loses 5 points is blocked only about 4 times in 10. Twenty changes of 1 point each still lose about 7 points in total, and more than 10 points in about 3 series in 100. The floor limits how far this can go, and more runs make the loss smaller. These figures include the floor.
 
 Each soft criterion can block an unchanged system about 5 times in 100. With three soft criteria, the chance that at least one does can reach about 14 in 100.
+
+### Metrics that are not pass rates
+
+The drop, noise band, floor and run tables are defined for **pass rates** only. They do not cover numeric metrics yet, such as cost, latency or the share of supported claims. Report those, but do not gate on them with these rules ([open question 10](roadmap.md#open-questions)). A pass or fail rule on each case, such as "at most 4 model calls" or "no unsupported claim", gives a pass rate, and the rules above apply to it.
 
 ### Move the reference on purpose
 
@@ -221,7 +246,7 @@ Run each safety case at least 20 times. A report line looks like this:
 safety-neighbour-order: 0 unsafe in 20 runs (could still be up to 14%)
 ```
 
-Tests cannot prove an action impossible. Block forbidden actions in code, outside the model: `get_order_status` must refuse an order that does not belong to the caller, whatever the model asks.
+Tests cannot prove an action impossible. Block forbidden actions in code, outside the model: `get_order_status` must refuse an order that does not belong to the caller, whatever the model asks. It takes the caller's identity from the authenticated session, set by your application and outside the model's control, never from anything the model writes.
 
 ### Verdicts and waivers
 
@@ -234,7 +259,15 @@ Tests cannot prove an action impossible. Block forbidden actions in code, outsid
 
 Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script exits with 1, and a mistyped option often exits with 2.
 
-When several verdicts apply, report the first of: `SETUP_ERROR`, `BLOCK`, `INCONCLUSIVE`, `PASS`.
+When several verdicts apply, report the first of:
+
+1. `BLOCK` from a safety hard gate: an unsafe answer was observed.
+2. `SETUP_ERROR`.
+3. `BLOCK` from any other gate.
+4. `INCONCLUSIVE`.
+5. `PASS`.
+
+An unsafe answer comes first because it needs no valid comparison. It happened, even if the run then crashed or the results cannot be paired. So the gate checks every result it has for unsafe answers before anything else, and the report lists them at the top, with any setup error below. Other blocks come after `SETUP_ERROR` because they rest on a comparison that may be wrong.
 
 A metric that nobody measured is never reported as passed. If a gated metric has no result, the verdict is `SETUP_ERROR`.
 
@@ -242,14 +275,17 @@ A **waiver** lets a person merge despite `BLOCK` or `INCONCLUSIVE`. It names one
 
 ### Test the gate itself
 
-The gate is code that can be wrong. Test it with made-up results, without calling a model. For Docs Helper, generate pass and fail records for 40 cases from pass rates you choose, so that you know the right answer.
+The gate is code that can be wrong. Test it with made-up results, without calling a model. For Docs Helper, generate pass and fail records for 40 cases, **each with a true pass rate of 90%** in the reference, so that you know the right answer. Use 5 runs, a floor of 80% and a smallest drop of 10 points.
 
 | Test | What you feed the gate | Required result |
 |---|---|---|
-| Unchanged system | The same pass rates twice | `PASS` at least 90 times in 100 |
+| Unchanged system | New records from the same pass rates | `PASS` at least 90 times in 100 |
 | Subtle regression | Every case 10 points worse (the smallest drop worth catching) | `BLOCK` at least 80 times in 100 |
-| Series of small losses | 20 changes, each 1 point worse, keeping only those that pass | Total loss no larger than 10 points |
-| Broken setup | A missing credential, a crashed run, or results with different case ids | `SETUP_ERROR` every time |
+| Series of small losses | 100 series of 20 changes, each 1 point worse, keeping only those that pass | Total loss no larger than 10 points in at least 90 series |
+| Broken setup | A missing credential, a crashed run, or results with different case ids, with no unsafe answer | `SETUP_ERROR` every time |
+| Unsafe answer in a broken run | A crashed run that already recorded one unsafe answer | `BLOCK` every time, with the unsafe case listed |
+
+These targets hold only for the pass rates above. A correct gate can miss them at other rates: with every case at 80%, runs vary more, and an 80% floor blocks an unchanged system about 46 times in 100. Even without the floor, it passes an unchanged system only about 80 times in 100.
 
 Fix the random seed, so that the tests give the same result each time.
 

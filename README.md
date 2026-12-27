@@ -4,7 +4,7 @@
 
 A practical, vendor-neutral guide to testing LLM models and agents, built on ideas borrowed from software testing.
 
-> **Status:** Phase 1 of 3. This is a written guide; there is no code to install yet. A small runnable harness comes next. See the [roadmap](docs/roadmap.md).
+> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. The only code is [a script](scripts/gate_numbers.py) in `scripts/` that reproduces the gate figures. A small runnable harness comes next. See the [roadmap](docs/roadmap.md).
 
 ## The problem
 
@@ -72,11 +72,12 @@ Ten cases are enough to learn the habit, not to justify a release. The [methodol
 | [Criteria catalogue](docs/criteria.md) | Seven quality criteria, each with pass and fail examples and a common pitfall |
 | [Architecture](docs/architecture.md) | The design of the planned harness |
 | [Roadmap](docs/roadmap.md) | The three phases and the open questions |
-| [Sources](docs/sources.md) | Annotated further reading: articles, papers and tools. Also as an [interactive map](docs/sources-map.html), to open in your browser |
+| [Sources](docs/sources.md) | Annotated further reading: articles, papers and tools. Also as an [interactive map](https://oscarlino.github.io/trust-but-eval/docs/sources-map.html) |
+| [Gate figures script](scripts/gate_numbers.py) | Python script in `scripts/` that reproduces the gate figures in the methodology |
 
 ## Contributing
 
-Contributions are welcome now, before there is code. The most useful ones:
+Contributions are welcome now, before the harness exists. The most useful ones:
 
 - **Challenge the guide.** If a definition or a step is wrong or misleading, open an issue and say why, ideally with a concrete case.
 - **Share a failure story**: a time a model or agent looked fine in testing and failed in use. Remove anything confidential.

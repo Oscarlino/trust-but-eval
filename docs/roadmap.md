@@ -81,7 +81,7 @@ A case format, a result format, a gate and one adapter to an existing tool, as i
   - [ ] Write `TASK.md`: task, scope, criteria, pass rules, thresholds, gate rules.
   - [ ] Write a small knowledge base of help articles.
   - [ ] Write the stub for `get_order_status`.
-  - [ ] Write a few dozen cases, tagged, with dev and held-out splits.
+  - [ ] Write tagged cases with dev and held-out splits, with at least 40 dev cases for each gated score.
 - **Done when:** the other maintainer has read every case and agrees with its expected result.
 
 ### M6. Results exported
@@ -143,7 +143,7 @@ If nobody uses Phase 2, the right move is to improve the guide, not to build Pha
 
 ## Open questions
 
-These are unresolved. None has an owner yet. Comments and proposals are welcome in issues.
+Questions marked closed are answered. The others are unresolved and have no owner yet. Comments and proposals are welcome in issues.
 
 | # | Question | Blocks |
 |---|---|---|
@@ -156,3 +156,4 @@ These are unresolved. None has an owner yet. Comments and proposals are welcome 
 | 7 | **Model for the example.** Does a new reader need their own API key, a local model, or recorded responses to run Docs Helper? | M5, M6 |
 | 8 | **First tool.** The sketch proposes Inspect. Does a short trial confirm that its logs hold what the result format needs? | M6 |
 | 9 | **Retired models.** What should a team do when a hosted model version is withdrawn and the reference cannot be run again? | nothing |
+| 10 | **Numeric metrics.** How should the gate judge cost, latency or the share of supported claims? The drop, noise band and floor are defined only for pass rates. | nothing |

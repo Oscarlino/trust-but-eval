@@ -6,7 +6,7 @@ A short, annotated list. Each entry says what the source is useful for in this g
 
 Every entry is marked *to verify* until the maintainer who did not add it has checked it, as described in [CONTRIBUTING](../CONTRIBUTING.md#how-sources-are-verified). Research papers were summarised from their abstracts only, unless stated otherwise. Read the paper before you rely on a detail.
 
-Prefer a map? Open [sources-map.html](sources-map.html) in your browser: the same sources drawn as a metro map, with a route for each common problem. GitHub shows its code rather than the page, so clone or download the repository first. This page is the reference; when you change an entry here, update the map too.
+Prefer a map? Open the [interactive map](https://oscarlino.github.io/trust-but-eval/docs/sources-map.html): the same sources drawn as a metro map, with a route for each common problem. This page is the reference; when you change an entry here, update the map too.
 
 ## Start here
 
@@ -33,7 +33,7 @@ If you read only three:
 
 ## Repeated runs, noise and statistics
 
-- **[A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)**, Anthropic, 2024, and the paper it presents, **[Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640)**, Miller, 2024 (*to verify*). Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in [step 4](methodology.md#4-run-the-baseline) and to [open question 3](roadmap.md#open-questions).
+- **[A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)**, Anthropic, 2024, and the paper it presents, **[Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640)**, Miller, 2024 (*to verify*). Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in [step 6](methodology.md#6-gate-changes-on-results).
 - **[Non-Determinism of "Deterministic" LLM Settings](https://arxiv.org/abs/2408.04667)**, Atil et al., 2024 (*to verify*). Reports that results vary between runs even when models are configured to be deterministic. A reason to repeat runs at temperature 0 too.
 - **[Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666)**, Rabanser et al., 2026 (*to verify*). Argues that a single success score hides problems, and measures consistency, robustness, predictability and safety separately. Close to our [criteria catalogue](criteria.md).
 

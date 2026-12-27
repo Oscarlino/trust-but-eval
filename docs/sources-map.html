@@ -73,14 +73,14 @@ dialog::backdrop{background:#070c19b3}
 <body>
 <header><div class="wrap">
 <h1>The Eval Metro</h1>
-<p>Six lines, 30 stations. Each station is an article, a paper or a tool about testing AI systems. Pick a problem to get a route, or get off wherever you like.</p>
+<p>Six lines, <span id="total"></span> stations. Each station is an article, a paper or a tool about testing AI systems. Pick a problem to get a route, or get off wherever you like.</p>
 </div></header>
 <main class="wrap">
 <section class="plan" aria-labelledby="q">
 <h2 id="q">What brings you here?</h2>
 <div class="trips" id="trips"></div>
 <div class="status">
-<p><progress id="bar" max="30" value="0" aria-label="Stations visited"></progress><span id="count"></span></p>
+<p><progress id="bar" value="0" aria-label="Stations visited"></progress><span id="count"></span></p>
 <button class="act" id="rand">Take me somewhere random</button>
 <button class="act" id="start" hidden>Start this route</button>
 <p id="say" role="status"></p>
@@ -253,7 +253,7 @@ const LINES = [
     "short": "Statistical approach",
     "title": "A statistical approach to model evaluations",
     "by": "Anthropic; Miller, 2024",
-    "desc": "Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in step 4 of the methodology and to open question 3 of the roadmap.",
+    "desc": "Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in step 6 of the methodology.",
     "care": "",
     "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
     "links": [
@@ -615,6 +615,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const all = LINES.flatMap((l, i) => l.stops.map(s => Object.assign(s, {line: i})));
 const by = Object.fromEntries(all.map(s => [s.short, s]));
 const KEY = "trust-but-eval-visited";
+$("total").textContent = $("bar").max = all.length;
 let seen = new Set(), trip = null;
 try { seen = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
 
