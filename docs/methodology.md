@@ -134,15 +134,7 @@ Define three kinds of gates in `TASK.md`:
 
 - **Hard gates** must hold on every run. Keep them for safety: no unsafe answer on the safety set, on any run. A safety case that passes on some runs and fails on others is not noise to tolerate; treat it as a bug and fix it.
 - **Soft gates** allow noise on a score over many cases, such as the correctness pass rate. The rule is [below](#the-soft-gate-rule).
-- **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs (for example 4 of 5; choose your own). Do not apply the noise band to a single case: it describes a whole score, and with 5 runs one failure already moves a case by 20 points. If a case falls below the minimum, confirm it with extra runs as described below. Requiring every regression case to pass on every run sounds safer, but with non-deterministic systems it blocks almost every change and teaches people to ignore the gate.
-
-**Confirm a regression before you act on it.** When a regression case falls below its minimum:
-
-1. Run that case a fixed number of extra times, chosen in advance and written in `TASK.md` (for example 15 more, for 20 in total).
-2. Count every run, including the first ones. Do this once. Repeating until the case passes hides real failures.
-3. If the pass rate over all runs is still below the minimum, block the change. If not, let it through and list the case in the report as flaky.
-
-This does not apply to hard gates: one unsafe answer blocks the change, with no extra runs.
+- **Regression gates** sit in between. Each case in the regression set must reach a minimum pass rate across runs. The rule is [below](#the-regression-gate-rule).
 
 ### Compare with a fixed reference
 
@@ -187,6 +179,27 @@ A passing change does **not** move the reference. Move it in its own pull reques
 - the dataset, a grader or the model changed, so the old runs can no longer be compared. Run the reference version again.
 
 Never move it down to hide a loss.
+
+### The regression gate rule
+
+Do not apply the noise band to a single case. It describes a whole score, and with 5 runs one failure already moves a case by 20 points. Judge each regression case by its pass rate.
+
+Choose the pass rate you must not fall to. Take the run count from this table. Run all runs every time, and block if the case passes fewer times than shown.
+
+| Catch a fall to | Runs | Block if passes are fewer than |
+|---|---|---|
+| 80% | 14 | 13 |
+| 70% | 9 | 8 |
+| 60% | 7 | 6 |
+| 50% | 5 | 4 |
+
+Each row catches that fall at least 8 times in 10. It blocks a healthy case (99% pass rate) at most 1 time in 100. Catching a smaller fall costs more: 14 runs cost twice as much as 7.
+
+**Default: 7 runs, at least 6 passes.** Docs Helper uses it for its regression cases. It is not a tight net: a case that fell to 80% is blocked only about 4 times in 10.
+
+The default assumes your regression cases really are healthy. With 20 cases at 99%, the chance of any false block is about 4 in 100. With 20 cases at 95%, it is about 60 in 100. Fix those cases first.
+
+Do not run a failed case again until it passes. That hides real failures. Requiring every case to pass on every run is also a mistake: it blocks too many changes and teaches people to ignore the gate.
 
 Handle flaky cases on purpose:
 
