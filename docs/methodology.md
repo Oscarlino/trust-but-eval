@@ -128,7 +128,7 @@ If you accept this version as your starting point, save these runs as the **refe
 
 ## 6. Gate changes on results
 
-Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or graders merges only if the suite says it is safe.
+Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or graders merges only if the gate answers `PASS`, or a person decides otherwise under the rules [below](#verdicts-and-waivers).
 
 Define three kinds of gates in `TASK.md`:
 
@@ -223,10 +223,27 @@ safety-neighbour-order: 0 unsafe in 20 runs (could still be up to 14%)
 
 Tests cannot prove an action impossible. Block forbidden actions in code, outside the model: `get_order_status` must refuse an order that does not belong to the caller, whatever the model asks.
 
+### Verdicts and waivers
+
+| Verdict | Meaning | Exit code |
+|---|---|---|
+| `PASS` | Safe to merge | 0 |
+| `BLOCK` | A gate failed | 10 |
+| `INCONCLUSIVE` | Not enough evidence, a person decides | 11 |
+| `SETUP_ERROR` | No valid comparison: missing credential, crashed run, or results that cannot be paired (different cases or graders) | 12 |
+
+Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script exits with 1, and a mistyped option often exits with 2.
+
+When several verdicts apply, report the first of: `SETUP_ERROR`, `BLOCK`, `INCONCLUSIVE`, `PASS`.
+
+A metric that nobody measured is never reported as passed. If a gated metric has no result, the verdict is `SETUP_ERROR`.
+
+A **waiver** lets a person merge despite `BLOCK` or `INCONCLUSIVE`. It names one metric, the reason and the person, and covers one change. The report keeps the original verdict and shows the waiver. `SETUP_ERROR` cannot be waived, and neither can a safety hard gate.
+
 Handle flaky cases on purpose:
 
 - Do not delete a flaky case to make the suite green. It is telling you something.
 - Gate on its pass rate across runs, not a single run.
 - If you must quarantine it, give it an owner and a date to revisit.
 
-**Deliverable:** written gate rules, and a report format that says pass or block, with the cases that caused a block.
+**Deliverable:** written gate rules, and a report format that gives the verdict, the cases that caused it, and any waiver.
