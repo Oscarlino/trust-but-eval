@@ -1,0 +1,41 @@
+name: Propose a quality criterion
+description: A new entry for the criteria catalogue, with its six fields.
+title: "Criterion: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: measures
+    attributes:
+      label: What it measures
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How to measure it
+    validations:
+      required: true
+  - type: textarea
+    id: pass
+    attributes:
+      label: Pass example
+    validations:
+      required: true
+  - type: textarea
+    id: fail
+    attributes:
+      label: Fail example
+    validations:
+      required: true
+  - type: textarea
+    id: pitfall
+    attributes:
+      label: Common pitfall
+    validations:
+      required: true
