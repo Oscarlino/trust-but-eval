@@ -1,0 +1,24 @@
+name: Challenge the guide
+description: A definition or step is wrong, misleading or unclear (jargon included).
+title: "Challenge: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Page and section.
+      placeholder: "docs/methodology.md, step 4"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and why
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Concrete case
+      description: An example where following the guide gives a bad result. Remove anything confidential.

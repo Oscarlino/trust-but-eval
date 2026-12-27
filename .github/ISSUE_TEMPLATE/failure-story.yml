@@ -1,0 +1,36 @@
+name: Share a failure story
+description: A model or agent looked fine in testing and failed in use.
+title: "Failure story: "
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Remove company names, personal data and anything confidential."
+  - type: textarea
+    id: system
+    attributes:
+      label: What the system was meant to do
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: How it was tested
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: What failed in use
+    validations:
+      required: true
+  - type: textarea
+    id: missed
+    attributes:
+      label: What check might have caught it
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: I removed anything confidential.
+          required: true
