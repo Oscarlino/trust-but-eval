@@ -6,7 +6,7 @@ A short, annotated list. Each entry says what the source is useful for in this g
 
 Every entry is marked *to verify* until the maintainer who did not add it has checked it, as described in [CONTRIBUTING](../CONTRIBUTING.md#how-sources-are-verified). Research papers were summarised from their abstracts only, unless stated otherwise. Read the paper before you rely on a detail.
 
-Prefer a map? Open [sources.html](sources.html) in your browser: the same sources drawn as a metro map, with a route for each common problem. GitHub shows its code rather than the page, so clone or download the repository first. This page is the reference; when you change an entry here, update the map too.
+Prefer a map? Open [sources-map.html](sources-map.html) in your browser: the same sources drawn as a metro map, with a route for each common problem. GitHub shows its code rather than the page, so clone or download the repository first. This page is the reference; when you change an entry here, update the map too.
 
 ## Start here
 

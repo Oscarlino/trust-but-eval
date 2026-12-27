@@ -71,7 +71,7 @@ Ten cases are enough to learn the habit, not to justify a release. The [methodol
 | [Criteria catalogue](docs/criteria.md) | Seven quality criteria, each with pass and fail examples and a common pitfall |
 | [Architecture](docs/architecture.md) | The design of the planned harness |
 | [Roadmap](docs/roadmap.md) | The three phases and the open questions |
-| [Sources](docs/sources.md) | Annotated further reading: articles, papers and tools. Also as an [interactive map](docs/sources.html), to open in your browser |
+| [Sources](docs/sources.md) | Annotated further reading: articles, papers and tools. Also as an [interactive map](docs/sources-map.html), to open in your browser |
 
 ## Contributing
 
