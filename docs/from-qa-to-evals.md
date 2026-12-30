@@ -24,7 +24,7 @@ flowchart LR
 | Pass or fail | Pass rate over trials | [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) distinguishes "at least one of k trials succeeds" (pass@k) from "all k trials succeed" (pass^k). |
 | Regression test | Regression set, each case held to a minimum pass rate | The same [Anthropic article](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) says regression evals should pass nearly 100% of the time. |
 | Flaky test | Expected variation, which you measure | Rerunning until green hides real failures. |
-| CI gate | Gate that allows for the noise band | A small score movement may be noise, and sometimes there is not enough evidence to decide ([verdicts](methodology.md#verdicts-and-waivers)). [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes an "inconclusive" verdict. |
+| CI gate | Gate that allows for the noise band | A small score movement may be noise, and sometimes there is not enough evidence to decide ([verdicts](gate.md#verdicts-and-waivers)). [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes an "inconclusive" verdict. |
 | Code coverage | Coverage of topics, tools and edge cases by your dataset | A prompt or a model has no lines of code to cover. |
 
 Where the analogy stops working:

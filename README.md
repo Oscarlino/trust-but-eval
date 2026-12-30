@@ -14,6 +14,18 @@ Run the same question five times and it might be right only three times. Nothing
 
 An **evaluation** (or **eval**) replaces "it looked fine" with a repeatable check: a fixed list of test cases, a clear rule for passing each one, and several runs instead of one.
 
+## Try it on your own system
+
+You can start before the harness exists, with a text file and the system you already have:
+
+1. Write one sentence saying what your system should do, and what it should refuse.
+2. Write ten real inputs. For each, write what a passing answer must contain.
+3. Run each input five times and count the passes.
+4. Look at any case that passes only sometimes. A single manual test could have missed it.
+5. Change one thing, repeat, and compare case by case.
+
+Ten cases are enough to learn the habit, not to justify a release. The [methodology](docs/methodology.md#2-build-the-dataset) explains how to grow from there.
+
 ## What it is and is not
 
 | It helps you | It does not |
@@ -59,20 +71,8 @@ Find the row closest to your profession and experience. The detailed pages assum
 | **RAG or model deployment engineer** | Retrieval, serving, ML metrics | What can this do for my work, and what not? | [From ML engineering to evals](docs/rag-and-deployment.md) |
 | **QA or software engineer** | Software testing | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
 | **Product manager or domain expert** | Your product and its sector | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
-| **Tech lead** | Release decisions | How do we stop bad changes from shipping? | [Gate changes on results](docs/methodology.md#6-gate-changes-on-results) |
+| **Tech lead** | Release decisions | How do we stop bad changes from shipping? | [Gate changes on results](docs/gate.md) |
 | **Tool builder or contributor** | Developer tooling | What will be built, and where can I help? | [Architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) |
-
-## Try it on your own system
-
-You can start before the harness exists, with a text file and the system you already have:
-
-1. Write one sentence saying what your system should do, and what it should refuse.
-2. Write ten real inputs. For each, write what a passing answer must contain.
-3. Run each input five times and count the passes.
-4. Look at any case that passes only sometimes. A single manual test could have missed it.
-5. Change one thing, repeat, and compare case by case.
-
-Ten cases are enough to learn the habit, not to justify a release. The [methodology](docs/methodology.md#2-build-the-dataset) explains how to grow from there.
 
 ## All pages
 
@@ -83,11 +83,12 @@ Ten cases are enough to learn the habit, not to justify a release. The [methodol
 | [Core vocabulary](docs/vocabulary.md) | What each term means in this repository |
 | [Running example](docs/running-example.md) | Docs Helper, the imaginary support agent used in every example |
 | [Methodology](docs/methodology.md) | The six steps, each with a deliverable |
+| [Gate rules](docs/gate.md) | Step 6 in full: rules, run counts, verdicts and tests of the gate |
 | [Criteria catalogue](docs/criteria.md) | Seven quality criteria, each with pass and fail examples and a common pitfall |
 | [Architecture](docs/architecture.md) | The design of the planned harness |
 | [Roadmap](docs/roadmap.md) | The three phases and the open questions |
 | [Sources](docs/sources.md) | Annotated further reading: articles, papers and tools. Also as an [interactive map](https://oscarlino.github.io/trust-but-eval/docs/sources-map.html) |
-| [Gate figures script](scripts/gate_numbers.py) | Python script in `scripts/` that reproduces the gate figures in the methodology |
+| [Gate figures script](scripts/gate_numbers.py) | Python script in `scripts/` that reproduces the figures in the gate rules |
 
 ## Contributing
 

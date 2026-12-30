@@ -14,7 +14,7 @@ flowchart LR
 | Test set | [Held-out set](vocabulary.md), run before a release | Daily changes are gated on the dev set. |
 | Metric such as accuracy | Pass rate per case, over repeated runs | The same input can pass on one run and fail on the next. |
 | Permutation test | [Noise band](vocabulary.md), shuffled within each case | It covers randomness between runs, not inputs you did not include. |
-| Model in production | [Reference baseline](methodology.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
+| Model in production | [Reference baseline](gate.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
 | Retrieval quality versus answer quality | Grade retrieval separately from [groundedness](criteria.md#groundedness) | An answer can be grounded and still wrong. |
 
 Where the guide stops:
@@ -24,4 +24,4 @@ Where the guide stops:
 - **No serving or operations.** Load testing, rollout and production monitoring are not covered.
 - **No tool to install yet.** See the [roadmap](roadmap.md).
 
-Then read [step 6, the gate](methodology.md#6-gate-changes-on-results).
+Then read [step 6, the gate](gate.md).
