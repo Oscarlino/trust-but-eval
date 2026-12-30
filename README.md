@@ -98,7 +98,7 @@ Contributions are welcome now, before the harness exists. The most useful ones:
 - **Propose a quality criterion**, using the same six fields as the [catalogue](docs/criteria.md): name, measures, how, pass, fail, pitfall.
 - **Point out jargon** that is not explained.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. It explains how changes are reviewed and how sources are verified.
+Questions go in [Discussions](https://github.com/Oscarlino/trust-but-eval/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. It explains the steps, how changes are reviewed and how sources are verified.
 
 ## Licence
 
