@@ -2,15 +2,15 @@
 
 **Know whether your AI system is good, and whether your next change makes it worse.**
 
-A practical, vendor-neutral guide to testing LLM models and agents, built on ideas borrowed from software testing.
+A practical, vendor-neutral guide to testing LLM models and deployed agents, built on ideas borrowed from software testing.
 
-> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See the [roadmap](docs/roadmap.md).
+> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See [roadmap](docs/roadmap.md).
 
 ## The problem
 
-You ask your support bot "How long is the warranty?" and it answers correctly. You ship it.
+For example, you ask your support bot "How long is the warranty?" and it answers correctly. You ship it !
 
-Run the same question five times and it might be right only three times: a language model can give a different answer to the same input. After you edit a prompt, one good answer cannot tell you whether you helped or got lucky.
+Run the same question five times and it might be right only three times: by the non-deterministic feature, a language model can give a different answer to the same input. Once you edit a prompt, one good answer cannot tell you whether the LLM helped or you got lucky.
 
 An **evaluation** (or **eval**) replaces "it looked fine" with a repeatable check: a fixed list of test cases, a clear rule for passing each one, and several runs instead of one.
 
@@ -54,14 +54,16 @@ The [methodology](docs/methodology.md) covers each step, and ends each one with 
 
 ## Who this is for
 
-The pages assume no background in evaluation. Find the row closest to your work.
+You don't need any background in evaluation. Start with the row closest to your work.
 
 | You are | Your question | Start with |
 |---|---|---|
-| **Software engineer** | How do I test a feature that uses a model, and stop bad changes from shipping? | [Methodology](docs/methodology.md), then [gate changes on results](docs/gate.md) |
-| **QA engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
-| **AI or ML engineer**, including RAG and model deployment | What carries over from the metrics I know? | [From ML engineering to evals](docs/rag-and-deployment.md) |
-| **Product manager or domain expert** | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
+| **AI engineer** | How do I test what I built? | [Methodology](docs/methodology.md) |
+| **RAG or model deployment engineer** | How can this help my work, and where does it stop? | [From ML engineering to evals](docs/rag-and-deployment.md) |
+| **QA or software engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
+| **Product manager or domain expert** | How do I describe what "good" looks like? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
+| **Tech lead** | How do we catch a worse version before we ship it? | [Gate changes on results](docs/gate.md) |
+| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) |
 
 ## Reference pages
 
@@ -72,7 +74,7 @@ The pages assume no background in evaluation. Find the row closest to your work.
 
 ## Contributing
 
-Contributions are welcome now, before the harness exists. The [architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) show what will be built. The most useful ones:
+Contributions are welcome now, before the harness exists. The most useful ones:
 
 - **Challenge the guide.** If a definition or a step is wrong or misleading, open an issue with a concrete case.
 - **Share a failure story**: a time a model or agent looked fine in testing and failed in use. Remove anything confidential.
