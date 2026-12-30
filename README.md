@@ -58,12 +58,10 @@ The pages assume no background in evaluation. Find the row closest to your work.
 
 | You are | Your question | Start with |
 |---|---|---|
-| **AI engineer** | How do I test what I built? | [Methodology](docs/methodology.md) |
-| **RAG or model deployment engineer** | What can this do for my work, and what not? | [From ML engineering to evals](docs/rag-and-deployment.md) |
-| **QA or software engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
+| **Software engineer** | How do I test a feature that uses a model, and stop bad changes from shipping? | [Methodology](docs/methodology.md), then [gate changes on results](docs/gate.md) |
+| **QA engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
+| **AI or ML engineer**, including RAG and model deployment | What carries over from the metrics I know? | [From ML engineering to evals](docs/rag-and-deployment.md) |
 | **Product manager or domain expert** | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
-| **Tech lead** | How do we stop bad changes from shipping? | [Gate changes on results](docs/gate.md) |
-| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) |
 
 ## Reference pages
 
@@ -74,7 +72,7 @@ The pages assume no background in evaluation. Find the row closest to your work.
 
 ## Contributing
 
-Contributions are welcome now, before the harness exists. The most useful ones:
+Contributions are welcome now, before the harness exists. The [architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) show what will be built. The most useful ones:
 
 - **Challenge the guide.** If a definition or a step is wrong or misleading, open an issue with a concrete case.
 - **Share a failure story**: a time a model or agent looked fine in testing and failed in use. Remove anything confidential.
