@@ -51,16 +51,16 @@ The [methodology](docs/methodology.md) covers each step in detail.
 
 ## Who this is for
 
-The detailed pages are written for a junior AI engineer who can write Python and has never studied evaluation. Experienced engineers do not need to read them in order. Start from the question you already have:
+Find the row closest to your profession and experience. The detailed pages assume no background in evaluation.
 
-| You are | Your question | Start with |
-|---|---|---|
-| **AI engineer** | How do I test what I built? | [Methodology](docs/methodology.md) |
-| **RAG or model deployment engineer** | What can this do for my work, and what not? | [From ML engineering to evals](docs/rag-and-deployment.md) |
-| **QA or software engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
-| **Product manager or domain expert** | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
-| **Tech lead** | How do we stop bad changes from shipping? | [Gate changes on results](docs/methodology.md#6-gate-changes-on-results) |
-| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) |
+| Your profession | Experience you bring | Your question | Start with |
+|---|---|---|---|
+| **AI engineer** | Building with LLMs | How do I test what I built? | [Methodology](docs/methodology.md) |
+| **RAG or model deployment engineer** | Retrieval, serving, ML metrics | What can this do for my work, and what not? | [From ML engineering to evals](docs/rag-and-deployment.md) |
+| **QA or software engineer** | Software testing | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
+| **Product manager or domain expert** | Your product and its sector | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
+| **Tech lead** | Release decisions | How do we stop bad changes from shipping? | [Gate changes on results](docs/methodology.md#6-gate-changes-on-results) |
+| **Tool builder or contributor** | Developer tooling | What will be built, and where can I help? | [Architecture](docs/architecture.md) and [roadmap](docs/roadmap.md) |
 
 ## Try it on your own system
 
