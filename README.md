@@ -41,13 +41,20 @@ Working on retrieval or model deployment? [This page](docs/rag-and-deployment.md
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[1. Define task<br/>and criteria] --> B[2. Build dataset] --> C[3. Choose graders] --> D[4. Run baseline<br/>several times]
-    D --> E[5. Iterate] --> F{6. Gate}
-    F -- block or setup error --> E
-    F -- pass --> E
-    F -- inconclusive: a person decides --> E
-    F -. new model failure becomes a case .-> B
+flowchart TB
+    A(["1. Define task and criteria"]) --> B["2. Build dataset"]
+    B --> C["3. Choose graders"]
+    C --> D["4. Run baseline several times"]
+    D --> E["5. Iterate"]
+    E --> F{"6. Gate"}
+    F -- "pass, block or setup error" --> E
+    F -- "inconclusive: a person decides" --> E
+    F -. "new model failure becomes a case" .-> B
+
+    classDef step fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+    classDef gate fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#451a03
+    class A,B,C,D,E step
+    class F gate
 ```
 
 The [methodology](docs/methodology.md) covers each step, and ends each one with something you can show a reviewer.
