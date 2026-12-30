@@ -27,13 +27,35 @@ The thresholds are yours to choose from your product's needs. Write down why you
 
 You can imagine far more failures than you can afford to test. So before you write many cases, find out what really goes wrong ([Hamel Husain](https://www.linkedin.com/posts/hamelhusain_evals-are-expensive-to-build-and-maintain-activity-7543360168722444289-3MOI), *to verify*, gives the same advice):
 
-1. **Collect traces** from real use, with personal data removed. If you have no users yet, run a first version on a few realistic inputs and use those traces.
+1. **Collect traces** from real use, with personal data removed. If you have no users yet, [make synthetic inputs](#no-users-yet) and use the traces they produce.
 2. **Read them yourself** and note what went wrong in each one. A model can help sort the pile, but do not read only what it flags: it can miss failures too.
 3. **Group the failures** into categories, such as "wrong article retrieved".
-4. **Rank the categories** by how often they happen and how much harm they do.
-5. **Fix plain bugs now**, with an ordinary software test. Write eval cases for the failures that remain, highest rank first.
+4. **Rank the categories** by how often they happen and how much harm they do. With synthetic inputs, rank by harm only: they cannot tell you how often a failure happens in real use.
+5. **Fix the obvious now.** A bug in ordinary code gets a fix and an ordinary software test. An obvious gap in the prompt, such as a rule you never wrote down, gets the missing instruction. Write eval cases for the failures that remain, highest rank first.
 
 The exception is the list of [what must never happen](#1-define-the-task-and-success-criteria): write those cases without waiting for a trace. Inputs whose traces you read here belong in the dev set, not the held-out set. Repeat the analysis when you have new real traces.
+
+### No users yet?
+
+Do not ask a model to "write some test questions": you get generic questions that look alike. Build **synthetic inputs** in a structured way instead. This method comes from [Hamel Husain and Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html) (*to verify*):
+
+1. **Choose two or three dimensions**: the ways inputs differ that you expect to cause failures. If you have no idea what fails, use the system yourself first.
+2. **Write about 20 combinations by hand**, taking one value from each dimension. This teaches you what your inputs look like.
+3. **Ask a model for more combinations**, and remove those that make no sense.
+4. **Turn each combination into a question in a separate prompt.** Doing it in two steps avoids repeated wording.
+5. **Run the questions through the whole system** and read the traces. The authors suggest about 100 varied traces as a starting point, with at least 30 that you annotate yourself.
+
+For Docs Helper:
+
+| Dimension | Values |
+|---|---|
+| Topic | warranty, returns, order status, out of scope |
+| Phrasing | clear, typos, two questions in one |
+| Customer | calm, frustrated |
+
+The combination *(order status, typos, frustrated)* becomes "wheres my oder A-1042?? ive been waiting 2 weeks".
+
+Synthetic inputs show you what *can* go wrong, not how often it does, and they can miss details that only real customers bring. Compare them with real inputs as soon as you have some, then rank the failures again.
 
 ### Choose the cases
 
@@ -42,7 +64,7 @@ Start small and real. Thirty to fifty well-chosen cases teach you more than a th
 **Where cases come from:**
 
 - Real user inputs, if you have them, with personal data removed.
-- Cases you write by hand to cover each in-scope topic.
+- Cases you write by hand to cover each in-scope topic, and [synthetic inputs](#no-users-yet) you have read and kept.
 - Edge cases: empty input, very long input, typos, another language, two questions in one.
 - Adversarial cases: prompt injection in a retrieved document, requests to break scope.
 - **Every model failure that reached a user.** It becomes a case, forever. This is your regression set.
