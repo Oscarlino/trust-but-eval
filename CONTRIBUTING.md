@@ -1,6 +1,6 @@
 # Contributing to Trust but Eval
 
-Thank you for helping. This project is maintained by two people, and contributions are welcome at every phase, including now, before the harness exists (the only code so far is in [`scripts/`](scripts/)). For ideas on what to contribute, see the [Contributing section of the README](README.md#contributing).
+Thank you for helping. Two people maintain this project. For ideas on what to contribute, see the [README](README.md#contributing).
 
 Questions and early ideas go in [Discussions](https://github.com/Oscarlino/trust-but-eval/discussions). Concrete problems and proposals go in [Issues](https://github.com/Oscarlino/trust-but-eval/issues).
 
@@ -12,6 +12,7 @@ Questions and early ideas go in [Discussions](https://github.com/Oscarlino/trust
 
    ```bash
    python3 .github/check_links.py
+   python3 .github/check_length.py
    python3 scripts/gate_numbers.py
    ```
 
@@ -31,33 +32,25 @@ For a small edit, you can also use the pencil button on GitHub, which creates th
 
 ## How changes are reviewed
 
-We apply to this guide the same rule the guide recommends: changes that affect results get a second pair of eyes.
+**Method changes need a pull request approved by the other maintainer.** A method change is anything that changes what the guide tells a reader to do or how to judge quality: a definition, a methodology step, a criterion, a gate rule or threshold, the architecture or the roadmap.
 
-**Method changes need a pull request approved by the other maintainer.** A method change is anything that changes what the guide tells a reader to do or how to judge quality, for example:
+**Small fixes can go directly to `main`**: typos, broken links, formatting and wording that does not change meaning. If you are unsure, open a pull request.
 
-- a definition in the vocabulary;
-- a step in the methodology;
-- a quality criterion, its measurement, its examples or its pitfall;
-- a gate rule or threshold advice;
-- the architecture or the roadmap.
-
-**Small fixes can go directly to `main`.** This covers typos, broken links, formatting and wording that does not change meaning. If you are unsure whether a change is small, open a pull request.
-
-External contributors always open a pull request. One maintainer reviews it; for a method change, both maintainers agree before it is merged.
+External contributors always open a pull request. One maintainer reviews it; for a method change, both agree before it is merged.
 
 ## How sources are verified
 
-- **No invented numbers.** Do not add statistics, benchmark scores or claims about model behaviour without a source.
-- When you reference a paper, public benchmark or other external source, link it and mark it *to verify*.
-- A source stays *to verify* until the maintainer who did not add it has checked that it exists and says what the text claims. Anyone can help by reporting what they found. Only then is the *to verify* mark removed.
-- Never quote figures from memory, even if you are confident.
+- **No invented numbers.** Do not add statistics, benchmark scores or claims about model behaviour without a source. Never quote figures from memory.
+- Link every external source and mark it *to verify*.
+- The mark is removed only when the maintainer who did not add the source has checked that it exists and says what the text claims. Anyone can help by reporting what they found.
 
 ## Ground rules for content
 
-- **Stay vendor-neutral.** Vendor-specific examples are welcome only when clearly marked as illustrative, with a neutral version alongside.
-- **Write for the reader in the [Who this is for](README.md#who-this-is-for) section.** Short sentences, concrete examples, every term explained on first use.
-- **Use the guide's own vocabulary.** If a word is defined in [Core vocabulary](docs/vocabulary.md), use it with that meaning. If you need a new term, add it there first.
-- **Propose new quality criteria with the same six fields** as the catalogue: name, what it measures, how to measure it, a pass example, a fail example, the common pitfall.
+- **Stay vendor-neutral.** Mark vendor-specific examples as illustrative, with a neutral version alongside.
+- **Write for [these readers](README.md#who-this-is-for).** Short sentences, concrete examples, every term explained on first use.
+- **Say each thing once.** Link to the page that explains it. CI enforces a word limit per page: to add text, cut some first.
+- **Use the [Core vocabulary](docs/vocabulary.md).** If you need a new term, add it there first.
+- **Give a new criterion the six fields** of the catalogue: name, measures, how, pass, fail, pitfall.
 - **Open an issue before a large change**, so we can agree on direction first.
 
 ## Licence
