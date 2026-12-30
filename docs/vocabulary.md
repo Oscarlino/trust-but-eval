@@ -24,12 +24,13 @@ More words you will meet:
 
 - **Case**: one row of a dataset. An input, plus whatever you need to grade it (expected answer, expected tool calls, tags).
 - **Trace**: the full record of one agent run: every model call, every tool call with arguments and results, tokens and timings. You grade agents from traces, not only from their final answer.
+- **Error analysis**: reading traces to find what really goes wrong, grouping the failures into categories, and ranking them by how often they happen and how much harm they do. You do it before you write many cases, and again when you have new real traces.
 - **Dev set**: the part of your dataset you look at and tune against. The gate runs on it.
 - **Held-out set**: the part you do not tune against and whose individual failures you do not read. You run it before a release.
 - **Hard gate**: a rule that must hold on every run, such as no unsafe answer.
 - **Soft gate**: a rule for a score over many cases that allows for noise, using the floor and the noise band.
 - **Regression gate**: a rule that each case in the regression set must reach a minimum pass rate across runs.
-- **Regression set**: the part of your dataset made of cases that once failed, usually bugs found in use. They stay in the suite forever so the same bug cannot come back unnoticed.
+- **Regression set**: the part of your dataset made of cases that once failed because of the model's behaviour, usually found in use. They stay in the suite forever so the same failure cannot come back unnoticed. A bug in ordinary code gets an ordinary software test instead.
 - **Paired comparison**: compare each case with itself, before and after the change, then average the differences. If the warranty case passed 5 of 5 before and 3 of 5 after, its difference is a drop of 40 points.
 - **Drop**: the reference score minus the new score, in points of pass rate. A fall from 90% to 85% is a drop of 5 points.
 - **Smallest drop worth catching**: the loss you decide, before you run anything, is too big to ship. For Docs Helper correctness we use 10 points.
