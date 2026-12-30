@@ -35,13 +35,13 @@ flowchart LR
     F -- block or setup error --> E
     F -- pass --> E
     F -- inconclusive: a person decides --> E
-    F -. new bug becomes a case .-> B
+    F -. new model failure becomes a case .-> B
 ```
 
 | Step | Question it answers |
 |---|---|
 | 1. Define task and criteria | What does "good" mean for us? |
-| 2. Build dataset | Which situations must it handle? |
+| 2. Build dataset | What really goes wrong, and which situations must it handle? |
 | 3. Choose graders | Who or what decides if an answer passes: code, another model or a person? |
 | 4. Run baseline | How good is it today, and how much does the score move by itself? |
 | 5. Iterate | Did this one change really help? |

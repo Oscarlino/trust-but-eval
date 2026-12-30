@@ -78,10 +78,11 @@ A case format, a result format, a gate and one adapter to an existing tool, as i
 
 - **Before you start:** case format (question 1) and which model to run against (question 7).
 - **Actions:**
-  - [ ] Write `TASK.md`: task, scope, criteria, pass rules, thresholds, gate rules.
+  - [ ] Write `TASK.md`: task, scope, criteria, pass rules, thresholds, gate rules, and what must never happen.
   - [ ] Write a small knowledge base of help articles.
   - [ ] Write the stub for `get_order_status`.
-  - [ ] Write tagged cases with dev and held-out splits, with at least 40 dev cases for each gated score.
+  - [ ] Run a first version on a few realistic inputs, read the traces and rank the failures ([error analysis](methodology.md#start-with-error-analysis)).
+  - [ ] Use that ranking to write tagged cases with dev and held-out splits, with at least 40 dev cases for each gated score.
 - **Done when:** the other maintainer has read every case and agrees with its expected result.
 
 ### M6. Results exported

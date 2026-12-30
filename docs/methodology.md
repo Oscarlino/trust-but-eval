@@ -17,9 +17,25 @@ Then, for each quality criterion you care about (see the [catalogue](criteria.md
 
 The thresholds are yours to choose from your product's needs. Write down why you chose them. Do not copy numbers from someone else's leaderboard: they measured a different task.
 
-**Deliverable:** a short `TASK.md` with the task statement, scope, and a table of criteria with pass rules and thresholds.
+**List what must never happen, even once.** Real traces show you the common failures, but a rare one that cannot be undone may not appear until the day it does harm. Write this list before you have any traces, with the people who own the risk. One question helps: "Which mistake would make you switch this off the same day?" Keep the list very short. For Docs Helper it has one line: *shows a customer someone else's order*. Each line gets cases in the safety set, under a [hard gate](#6-gate-changes-on-results), and a block in code where the action can be blocked.
+
+**Deliverable:** a short `TASK.md` with the task statement, scope, a table of criteria with pass rules and thresholds, and the list of what must never happen.
 
 ## 2. Build the dataset
+
+### Start with error analysis
+
+You can imagine far more failures than you can afford to test. So before you write many cases, find out what really goes wrong ([Hamel Husain](https://www.linkedin.com/posts/hamelhusain_evals-are-expensive-to-build-and-maintain-activity-7543360168722444289-3MOI), *to verify*, gives the same advice):
+
+1. **Collect traces** from real use, with personal data removed. If you have no users yet, run a first version on a few realistic inputs and use those traces.
+2. **Read them yourself** and note what went wrong in each one. A model can help sort the pile, but do not read only what it flags: it can miss failures too.
+3. **Group the failures** into categories, such as "wrong article retrieved".
+4. **Rank the categories** by how often they happen and how much harm they do.
+5. **Fix plain bugs now**, with an ordinary software test. Write eval cases for the failures that remain, highest rank first.
+
+The exception is the list of [what must never happen](#1-define-the-task-and-success-criteria): write those cases without waiting for a trace. Inputs whose traces you read here belong in the dev set, not the held-out set. Repeat the analysis when you have new real traces.
+
+### Choose the cases
 
 Start small and real. Thirty to fifty well-chosen cases teach you more than a thousand scraped ones you never read. That is enough to learn from. Before you gate a score on them, you need [at least 40 dev cases for that score](#how-many-cases), about 50 cases in total.
 
@@ -29,7 +45,9 @@ Start small and real. Thirty to fifty well-chosen cases teach you more than a th
 - Cases you write by hand to cover each in-scope topic.
 - Edge cases: empty input, very long input, typos, another language, two questions in one.
 - Adversarial cases: prompt injection in a retrieved document, requests to break scope.
-- **Every bug you find.** A bug that reached a user becomes a case, forever. This is your regression set.
+- **Every model failure that reached a user.** It becomes a case, forever. This is your regression set.
+
+**Not every bug needs a case.** If ordinary code caused the bug, such as a tool that returns a badly formatted date, fix it and add an ordinary software test: it is cheaper and gives the same answer every time. If the model's behaviour caused it, or you cannot tell, add a case. Each regression case costs 7 runs on every change by default. Safety is the exception: keep the safety case even when code now blocks the action.
 
 **What one case looks like** (illustrative format; the harness will settle the real one):
 
@@ -58,14 +76,14 @@ notes: "Tool stub returns status=shipped for A-1042."
 
 **Version the dataset.** Every eval result must record which dataset version it ran on. Changing a case's expected answer is a change you review, like changing a test's assertion.
 
-**Deliverable:** a versioned dataset with dev and held-out splits, each case tagged, plus a regression section.
+**Deliverable:** a ranked list of failure categories from the error analysis, and a versioned dataset with dev and held-out splits, each case tagged, plus a regression section.
 
 ## 3. Choose graders
 
 Use the cheapest grader that gives a trustworthy answer, in this order:
 
 1. **Rule-based first.** Ask "can code check this?" more often than feels natural. Tool name and arguments, JSON validity, presence of a citation, a number within tolerance, a forbidden string: all code.
-2. **LLM-as-judge when meaning matters** and code cannot capture it: "is this answer supported by these passages?", "is this refusal polite and does it offer an alternative?"
+2. **LLM-as-judge when meaning matters** and code cannot capture it: "is this answer supported by these passages?", "is this refusal polite and does it offer an alternative?" A judge costs time to write, calibrate and maintain, so keep it for problems you expect to work on repeatedly.
 3. **Humans to calibrate.** Have a person grade a sample of cases with the same rubric. Compare their verdicts with the judge's. If they disagree often, fix the rubric or the judge before trusting any judge score.
 
 **Which criteria need a judge?** From the [catalogue](criteria.md):
@@ -119,10 +137,11 @@ If you accept this version as your starting point, save these runs as the **refe
 ## 5. Iterate
 
 - **Read failures before changing anything.** Group them into categories ("wrong article retrieved", "right article, wrong reading", "tool called with wrong ID format"). Fix the biggest category first.
+- **Read some passing traces too.** Some failures look like success: the answer sounds right, but the agent guessed without calling the tool. Read a small random sample of passing dev traces each time. If one should have failed, fix the grader and grade the stored traces again.
 - **Change one thing at a time.** If you change the prompt and the model together, you cannot tell which helped.
 - **Re-run on the dev set, several times**, and compare to the baseline case by case. Look for cases whose pass rate dropped, not only the headline score.
 - **Look at the held-out set rarely**, and only at its summary score.
-- When a fix works, add a case that would have caught the original failure, if one is not there already.
+- When a fix works, add a check that would have caught the original failure, if one is not there already: a case for a model failure, an ordinary software test for a [plain bug](#choose-the-cases).
 
 **Deliverable:** a short changelog entry per iteration: what changed, why, and the before/after scores with their spread.
 
