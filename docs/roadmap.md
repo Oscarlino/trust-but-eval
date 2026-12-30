@@ -42,7 +42,7 @@ M2, M3 and M4 can run in parallel. M3 does not block Phase 2, but its feedback m
 
 ### M1. Guide published (done)
 
-The README and the pages in `docs/`: vocabulary, methodology, criteria catalogue, architecture sketch, sources.
+The README and the pages in `docs/`: vocabulary, methodology, gate rules, criteria catalogue, architecture sketch, sources.
 
 ### M2. Sources verified
 
@@ -110,8 +110,8 @@ A case format, a result format, a gate and one adapter to an existing tool, as i
 - **Actions:**
   - [ ] Report per case and per criterion, with the spread across runs.
   - [ ] Save a reference baseline.
-  - [ ] Implement the gates, verdicts and waivers of [step 6](methodology.md#6-gate-changes-on-results), reading result files only.
-  - [ ] Write the [gate tests](methodology.md#test-the-gate-itself).
+  - [ ] Implement the gates, verdicts and waivers of [step 6](gate.md), reading result files only.
+  - [ ] Write the [gate tests](gate.md#test-the-gate-itself).
 - **Done when:** the gate returns one of the four verdicts with its exit code, lists the cases that caused it, and passes all gate tests.
 
 ### M9. A new reader can run it
@@ -149,7 +149,7 @@ Questions marked closed are answered. The others are unresolved and have no owne
 | # | Question | Blocks |
 |---|---|---|
 | 1 | **Case format and result format.** JSONL, YAML, or both? How should expected tool calls with partially flexible arguments be written? What must a result file contain so that two runs can be paired? | M5, M6 |
-| 2 | **How many repeated runs by default?** Answered: see the run tables in [step 6](methodology.md#6-gate-changes-on-results). | closed |
+| 2 | **How many repeated runs by default?** Answered: see the run tables in [step 6](gate.md). | closed |
 | 3 | **How to set the noise band.** Answered: the shuffle rule in the [vocabulary](vocabulary.md), and fixed run counts for single cases. | closed |
 | 4 | **Judge calibration.** How many human-graded cases are enough to trust a judge on a given rubric, and how should disagreement be reported? | M7 |
 | 5 | **Held-out set hygiene.** How do we make it hard, in tooling, to look at held-out failures by accident? | M6 |

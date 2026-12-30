@@ -33,7 +33,7 @@ If you read only three:
 
 ## Repeated runs, noise and statistics
 
-- **[A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)**, Anthropic, 2024, and the paper it presents, **[Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640)**, Miller, 2024 (*to verify*). Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in [step 6](methodology.md#6-gate-changes-on-results).
+- **[A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)**, Anthropic, 2024, and the paper it presents, **[Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640)**, Miller, 2024 (*to verify*). Standard errors, paired comparison of two systems on the same cases, and planning how many cases you need. Relevant to the noise band in [step 6](gate.md).
 - **[Non-Determinism of "Deterministic" LLM Settings](https://arxiv.org/abs/2408.04667)**, Atil et al., 2024 (*to verify*). Reports that results vary between runs even when models are configured to be deterministic. A reason to repeat runs at temperature 0 too.
 - **[Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666)**, Rabanser et al., 2026 (*to verify*). Argues that a single success score hides problems, and measures consistency, robustness, predictability and safety separately. Close to our [criteria catalogue](criteria.md).
 
