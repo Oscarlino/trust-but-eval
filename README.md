@@ -51,12 +51,12 @@ The [methodology](docs/methodology.md) covers each step in detail.
 
 ## Who this is for
 
-The detailed pages are written for a junior AI engineer who can write Python and has never studied evaluation. Other readers can start from the question they already have:
+The detailed pages are written for a junior AI engineer who can write Python and has never studied evaluation. Experienced engineers do not need to read them in order. Start from the question you already have:
 
 | You are | Your question | Start with |
 |---|---|---|
 | **AI engineer** | How do I test what I built? | [Methodology](docs/methodology.md) |
-| **RAG or model deployment engineer** | What can this do for my work, and what not? | [For RAG and deployment engineers](docs/rag-and-deployment.md) |
+| **RAG or model deployment engineer** | What can this do for my work, and what not? | [From ML engineering to evals](docs/rag-and-deployment.md) |
 | **QA or software engineer** | How does this differ from the testing I know? | [From QA to evals](docs/from-qa-to-evals.md) |
 | **Product manager or domain expert** | How do I say what "good" means? | [Define the task and success criteria](docs/methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/criteria.md) |
 | **Tech lead** | How do we stop bad changes from shipping? | [Gate changes on results](docs/methodology.md#6-gate-changes-on-results) |
@@ -78,7 +78,7 @@ Ten cases are enough to learn the habit, not to justify a release. The [methodol
 
 | Page | What you will find |
 |---|---|
-| [For RAG and deployment engineers](docs/rag-and-deployment.md) | What the guide covers for retrieval and deployment work, and what it does not |
+| [From ML engineering to evals](docs/rag-and-deployment.md) | ML concepts mapped to evals, for retrieval and deployment work |
 | [From QA to evals](docs/from-qa-to-evals.md) | Testing concepts mapped to evals, and where the analogy breaks |
 | [Core vocabulary](docs/vocabulary.md) | What each term means in this repository |
 | [Running example](docs/running-example.md) | Docs Helper, the imaginary support agent used in every example |

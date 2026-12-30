@@ -1,44 +1,27 @@
 [Back to the README](../README.md)
 
-# For RAG and model deployment engineers
+# From ML engineering to evals
 
-You build retrieval, or you deploy models. This page says in a few minutes what this guide can do for you and where it stops. Terms are in the [vocabulary](vocabulary.md).
+If you build retrieval or deploy models, start here. With a test set and a metric you ask "what does the model score?". Here you ask "did this change make pass rates drop by more than luck explains?"
 
-**In one line:** the guide helps you decide whether a change to an LLM application is safe to ship, judged by pass rates on your own cases.
+```mermaid
+flowchart LR
+    ch[Change to index, prompt<br/>or model] --> r["Each case run N times"] --> g[Graders] --> pr[Pass rates] --> b{"Compare to<br/>reference baseline"} --> v["Pass, block, inconclusive<br/>or setup error"]
+```
 
-## If you work on retrieval
-
-| You want to | Covered? | Where |
+| You know | Here | What differs |
 |---|---|---|
-| Check that answers are supported by what was retrieved | Yes | [Groundedness](criteria.md#groundedness) |
-| Gate a change to chunking, embeddings, index or reranker on answer quality | Yes, like any other change | [Gate changes on results](methodology.md#6-gate-changes-on-results) |
-| Test prompt injection through a retrieved document | Yes | [Safety and refusal](criteria.md#safety-and-refusal-behaviour) |
-| Measure the retriever itself (recall@k, precision@k, MRR, nDCG) | **No.** The guide only says to grade retrieval separately | [Further reading on retrieval](sources.md#agents-retrieval-robustness-and-safety) |
-| Gate on a retrieval score that is a number | **No** | [Open question 10](roadmap.md#open-questions) |
+| Test set | [Held-out set](vocabulary.md), run before a release | Daily changes are gated on the dev set. |
+| Metric such as accuracy | Pass rate per case, over repeated runs | The same input can pass on one run and fail on the next. |
+| Permutation test | [Noise band](vocabulary.md), shuffled within each case | It covers randomness between runs, not inputs you did not include. |
+| Model in production | [Reference baseline](methodology.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
+| Retrieval quality versus answer quality | Grade retrieval separately from [groundedness](criteria.md#groundedness) | An answer can be grounded and still wrong. |
 
-What you can do today: turn a retrieval check into a pass or fail rule per case, for example "the expected article is in the top 5". That gives a pass rate per case.
+Where the guide stops:
 
-**Careful:** the guide's run counts and noise band assume that results vary from run to run. If your retrieval step returns the same result every time, repeating it adds no information. The guide does not yet say how to gate such a step.
+- **No retrieval metrics.** Recall@k, MRR and nDCG are not covered. See [further reading](sources.md#agents-retrieval-robustness-and-safety).
+- **No gate on numbers.** Latency and cost are [recorded and reported](criteria.md#cost-and-latency), not gated ([open question 10](roadmap.md#open-questions)).
+- **No serving or operations.** Load testing, rollout and production monitoring are not covered.
+- **No tool to install yet.** See the [roadmap](roadmap.md).
 
-## If you work on model deployment
-
-| You want to | Covered? | Where |
-|---|---|---|
-| Check that a new model, model version or sampling setting did not make answers worse | Yes | [Run the baseline](methodology.md#4-run-the-baseline), then [the gate](methodology.md#6-gate-changes-on-results) |
-| Run that check in CI, with a clear exit code | Designed, **not built** | [Verdicts](methodology.md#verdicts-and-waivers), [roadmap](roadmap.md) |
-| Record cost and latency | Partly: record and report them | [Cost and latency](criteria.md#cost-and-latency) |
-| Gate on p95 latency or cost | **No** | [Open question 10](roadmap.md#open-questions) |
-| Load testing, throughput, autoscaling | **No** | |
-| Canary or shadow releases, monitoring in production, drift | **No** | |
-
-## Read this before you trust a `PASS`
-
-- A `PASS` means the gate found no drop beyond the limits you chose. It does not mean the new version is better, and a smaller loss can still get through.
-- The noise band shuffles the runs **within each case**. It accounts for randomness between runs on **your cases**. It says nothing about inputs you did not include.
-- Passing safety cases does not prove the system is safe. See [what a clean safety run proves](methodology.md#what-a-clean-safety-run-proves).
-
-## Where to start
-
-1. [Try it on your own system](../README.md#try-it-on-your-own-system) with ten cases.
-2. Note where you got stuck or what was missing.
-3. [Open an issue](https://github.com/Oscarlino/trust-but-eval/issues) with it. Gaps in retrieval and deployment are the most useful things to report.
+Then read [step 6, the gate](methodology.md#6-gate-changes-on-results).
