@@ -19,7 +19,7 @@ An **evaluation** (or **eval**) replaces "it looked fine" with a repeatable chec
 All you need is a text file and the system you already have:
 
 1. Write one sentence saying what your system should do, and what it should refuse.
-2. Write ten real inputs. For each, write what a passing answer must contain.
+2. Write ten real inputs. For each, write what a passing answer must contain. Short of inputs? [Draft them with a model](docs/generate-inputs.md).
 3. Run each input five times and count the passes.
 4. Look at any case that passes only sometimes. A single manual test could have missed it.
 5. Change one thing, repeat, and compare case by case.
