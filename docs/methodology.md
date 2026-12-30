@@ -67,7 +67,7 @@ Start small and real. Thirty to fifty well-chosen cases teach you more than a th
 - Cases written by hand for each in-scope topic, and [synthetic inputs](#no-users-yet) you have read and kept.
 - Edge cases: empty input, very long input, typos, another language, two questions in one.
 - Adversarial cases: prompt injection in a retrieved document, requests to break scope.
-- **Every model failure that reached a user.** It becomes a case, forever. This is your regression set.
+- **Every model failure that reached a user.** It becomes a permanent case. This is your regression set.
 
 **Not every bug needs a case.** If ordinary code caused it, fix it and add an ordinary software test, which is cheaper and gives the same answer every time. If the model's behaviour caused it, or you cannot tell, add a case. Safety is the exception: keep the safety case even when code now blocks the action.
 

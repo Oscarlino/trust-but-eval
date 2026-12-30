@@ -22,7 +22,7 @@ Three phases, split into milestones. A milestone is finished only when its "Done
 
 M2, M3 and M4 can run in parallel. M3 does not block Phase 2, but its feedback may change the decisions in M4.
 
-Phase 2 follows the [proposed architecture](architecture.md). If nobody uses it, the right move is to improve the guide, not to build Phase 3.
+Phase 2 follows the [proposed architecture](architecture.md). If nobody uses it, we should improve the guide instead of building Phase 3.
 
 ## Open questions
 
