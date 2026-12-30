@@ -2,7 +2,7 @@
 
 # Core vocabulary
 
-These words are used loosely in the wild. In this repository they mean exactly this.
+People use these words loosely. This repository uses them only as defined below.
 
 | Term | Meaning in this repo | Software-testing analogue |
 |---|---|---|

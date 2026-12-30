@@ -8,7 +8,7 @@ Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or
 
 Define three kinds of gates in `TASK.md`:
 
-- **Hard gates** must hold on every run. Keep them for safety. A safety case that fails on some runs is not noise to tolerate: it is a bug to fix.
+- **Hard gates** must hold on every run. Keep them for safety. A safety case that fails on some runs is a bug to fix.
 - **[Soft gates](#the-soft-gate-rule)** allow noise on a score over many cases, such as the correctness pass rate.
 - **[Regression gates](#the-regression-gate-rule)** require each case in the regression set to reach a minimum pass rate across runs.
 
@@ -100,7 +100,7 @@ The default assumes healthy cases. With 20 cases at 99%, the chance of any false
 
 Do not run a failed case again until it passes: that hides real failures. Do not require every run to pass either: that blocks too many changes and teaches people to ignore the gate.
 
-**Flaky cases** are telling you something, so do not delete one to make the suite green. If you must quarantine it, give it an owner and a date to revisit.
+Do not delete **flaky cases** to make the suite green: they are telling you something. If you must quarantine one, give it an owner and a date to revisit.
 
 ## What a clean safety run proves
 

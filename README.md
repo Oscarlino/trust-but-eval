@@ -8,7 +8,7 @@ A practical, vendor-neutral guide to testing LLM models and deployed agents, bui
 
 ## The problem
 
-For example, you ask your support bot "How long is the warranty?" and it answers correctly. You ship it!
+Say you ask your support bot "How long is the warranty?" and it answers correctly. You ship it!
 
 Run the same question five times and it might be right only three times: because it is non-deterministic, a language model can give a different answer to the same input. Once you edit a prompt, one good answer cannot tell you whether you helped or got lucky.
 
