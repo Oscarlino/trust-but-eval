@@ -4,13 +4,13 @@
 
 A practical, vendor-neutral guide to testing LLM models and deployed agents, built on ideas borrowed from software testing.
 
-> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See [roadmap](docs/roadmap.md).
+> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See the [roadmap](docs/roadmap.md).
 
 ## The problem
 
-For example, you ask your support bot "How long is the warranty?" and it answers correctly. You ship it !
+For example, you ask your support bot "How long is the warranty?" and it answers correctly. You ship it!
 
-Run the same question five times and it might be right only three times: by the non-deterministic feature, a language model can give a different answer to the same input. Once you edit a prompt, one good answer cannot tell you whether the LLM helped or you got lucky.
+Run the same question five times and it might be right only three times: because it is non-deterministic, a language model can give a different answer to the same input. Once you edit a prompt, one good answer cannot tell you whether you helped or got lucky.
 
 An **evaluation** (or **eval**) replaces "it looked fine" with a repeatable check: a fixed list of test cases, a clear rule for passing each one, and several runs instead of one.
 
