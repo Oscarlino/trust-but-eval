@@ -42,16 +42,7 @@ MIXES = {
 }
 
 
-# --- The old rules -----------------------------------------------------------
-
-def old_regression_block(p):
-    """Fewer than 4 of 5, then 15 more runs; block if fewer than 16 of 20."""
-    total = 0.0
-    for first in range(4):
-        chance = comb(5, first) * p**first * (1 - p) ** (5 - first)
-        total += chance * at_most(15, 15 - first, p)
-    return total
-
+# --- The old soft gate -------------------------------------------------------
 
 def old_drift(rates, fixed, trials=2000, changes=20, n=5):
     """Old soft gate: accept unless the score falls more than max-min."""
@@ -164,10 +155,6 @@ def main():
             label = "fixed baseline" if fixed else "moving baseline"
             print(f"{name}, {label}: accepted {100 * share:.0f}%, "
                   f"lost {lost:.1f} points")
-
-    print("\n== Old regression rule: chance of a block ==")
-    for p in (0.95, 0.9, 0.8, 0.7, 0.6):
-        print(f"true pass rate {p:.0%}: {old_regression_block(p):.1%}")
 
     print("\n== Regression set: runs needed (healthy 99%, false block <= 1%, "
           "catch >= 80%) ==")
