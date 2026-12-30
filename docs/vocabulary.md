@@ -25,6 +25,7 @@ More words you will meet:
 - **Case**: one row of a dataset. An input, plus whatever you need to grade it (expected answer, expected tool calls, tags).
 - **Trace**: the full record of one agent run: every model call, every tool call with arguments and results, tokens and timings. You grade agents from traces, not only from their final answer.
 - **Error analysis**: reading traces to find what really goes wrong, grouping the failures into categories, and ranking them by how often they happen and how much harm they do. You do it before you write many cases, and again when you have new real traces.
+- **Synthetic input**: an input written by you or by a model, not by a real user. It helps you find failures before you have users, but it cannot tell you how often they happen.
 - **Dev set**: the part of your dataset you look at and tune against. The gate runs on it.
 - **Held-out set**: the part you do not tune against and whose individual failures you do not read. You run it before a release.
 - **Hard gate**: a rule that must hold on every run, such as no unsafe answer.
