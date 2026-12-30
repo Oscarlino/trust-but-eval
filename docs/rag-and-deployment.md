@@ -1,0 +1,27 @@
+[Back to the README](../README.md)
+
+# From ML engineering to evals
+
+If you build retrieval or deploy models, start here. With a test set and a metric you ask "what does the model score?". Here you ask "did this change make pass rates drop by more than luck explains?"
+
+```mermaid
+flowchart LR
+    ch[Change to index, prompt<br/>or model] --> r["Each case run N times"] --> g[Graders] --> pr[Pass rates] --> b{"Compare to<br/>reference baseline"} --> v["Pass, block, inconclusive<br/>or setup error"]
+```
+
+| You know | Here | What differs |
+|---|---|---|
+| Test set | [Held-out set](vocabulary.md), run before a release | Daily changes are gated on the dev set. |
+| Metric such as accuracy | Pass rate per case, over repeated runs | The same input can pass on one run and fail on the next. |
+| Permutation test | [Noise band](vocabulary.md), shuffled within each case | It covers randomness between runs, not inputs you did not include. |
+| Model in production | [Reference baseline](methodology.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
+| Retrieval quality versus answer quality | Grade retrieval separately from [groundedness](criteria.md#groundedness) | An answer can be grounded and still wrong. |
+
+Where the guide stops:
+
+- **No retrieval metrics.** Recall@k, MRR and nDCG are not covered. See [further reading](sources.md#agents-retrieval-robustness-and-safety).
+- **No gate on numbers.** Latency and cost are [recorded and reported](criteria.md#cost-and-latency), not gated ([open question 10](roadmap.md#open-questions)).
+- **No serving or operations.** Load testing, rollout and production monitoring are not covered.
+- **No tool to install yet.** See the [roadmap](roadmap.md).
+
+Then read [step 6, the gate](methodology.md#6-gate-changes-on-results).
