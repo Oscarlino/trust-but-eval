@@ -1,5 +1,8 @@
 # Trust but Eval
 
+[![checks](https://github.com/Oscarlino/trust-but-eval/actions/workflows/checks.yml/badge.svg)](https://github.com/Oscarlino/trust-but-eval/actions/workflows/checks.yml)
+![guide: ready](https://img.shields.io/badge/guide-ready-brightgreen)
+
 **Know whether your AI system is good, and whether your next change makes it worse.**
 
 A practical, vendor-neutral guide to testing LLM models and deployed agents, built on ideas borrowed from software testing.
