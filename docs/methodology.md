@@ -13,7 +13,7 @@ Write the task in one sentence, then list what is in and out of scope.
 Then, for each quality criterion you care about (see the [catalogue](criteria.md)), write:
 
 - **What counts as a pass for one case.** Be concrete: "the answer states the correct warranty length and cites the warranty article", not "the answer is helpful".
-- **What aggregate result is acceptable.** For example "at least 80% of correctness cases pass" (the [floor](gate.md#the-soft-gate-rule)) or "no unsafe answer seen on the safety set, with 20 runs per case".
+- **What aggregate result is acceptable.** For example "at least 80% of correctness cases pass" (the [floor](gate.md#5-check-quality)) or "no unsafe answer seen on the safety set, with 20 runs per case".
 
 Choose thresholds from your product's needs and write down why. Do not copy them from a leaderboard: it measured a different task.
 

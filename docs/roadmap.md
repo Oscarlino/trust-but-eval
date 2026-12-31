@@ -15,7 +15,7 @@ Three phases, split into milestones. A milestone is finished only when its "Done
 | **M5** Docs Helper example written | M4 (1, 7) | The other maintainer has read every case and agrees with its expected result | [#26](https://github.com/Oscarlino/trust-but-eval/issues/26) |
 | **M6** Results exported | M4 (1, 5, 7, 8), M5 | One command runs all Docs Helper cases and writes result files | [#27](https://github.com/Oscarlino/trust-but-eval/issues/27) |
 | **M7** Graders work | M4 (4), M6 | Stored traces can be graded again without calling the system, and every rule-based grader is right on its passing and failing examples | [#28](https://github.com/Oscarlino/trust-but-eval/issues/28) |
-| **M8** Report and gate work | M7 | The gate returns one of the four verdicts with its exit code, lists the cases that caused it, and passes all [gate tests](gate.md#test-the-gate-itself) | [#29](https://github.com/Oscarlino/trust-but-eval/issues/29) |
+| **M8** Report and gate work | M7 | The gate returns one of the four verdicts with its exit code, lists the cases that caused it, and passes all [gate tests](gate-tests.md) | [#29](https://github.com/Oscarlino/trust-but-eval/issues/29) |
 | **M9** A new reader can run it | M8 | Someone who did not build it gets a baseline report with one command, then sees the gate block a bad change and report `SETUP_ERROR` for a broken setup | [#30](https://github.com/Oscarlino/trust-but-eval/issues/30) |
 | **Phase 3: Fuller harness (only if Phases 1 and 2 are used)** | | | |
 | **M10** Go or no-go | M9, and time for outside use | The decision and its reasons are written down | [#31](https://github.com/Oscarlino/trust-but-eval/issues/31) |
