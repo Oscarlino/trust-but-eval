@@ -10,10 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = 900
 LIMITS = {
-    "docs/methodology.md": 2000,
-    "docs/gate.md": 1850,
-    "docs/sources.md": 1400,  # grows with each source
-    "docs/criteria.md": 1100,
+    "docs/05-methodology.md": 2000,
+    "docs/08-gate.md": 1850,
+    "docs/12-sources.md": 1400,  # grows with each source
+    "docs/07-criteria.md": 1100,
 }
 
 

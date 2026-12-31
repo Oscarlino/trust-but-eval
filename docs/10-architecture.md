@@ -4,7 +4,7 @@
 
 This is the design Phase 2 will follow. It is a sketch, open to change through issues.
 
-Phase 2 does not rebuild a runner or graders: existing tools already have them (see [Tools](sources.md#tools)). It adds what carries across tools: a case format, a result format and the [gate](gate.md). One existing tool is connected first, through an adapter.
+Phase 2 does not rebuild a runner or graders: existing tools already have them (see [Tools](12-sources.md#tools)). It adds what carries across tools: a case format, a result format and the [gate](08-gate.md). One existing tool is connected first, through an adapter.
 
 ```text
  cases (versioned, dev / held-out)
