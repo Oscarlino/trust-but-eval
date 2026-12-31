@@ -20,7 +20,7 @@ flowchart LR
 Where the guide stops:
 
 - **No retrieval metrics.** Recall@k, MRR and nDCG are not covered. See [further reading](sources.md#agents-retrieval-robustness-and-safety).
-- **No gate on numbers.** Latency and cost are [recorded and reported](criteria.md#cost-and-latency), not gated ([open question 10](roadmap.md#open-questions)).
+- **No gate on raw numbers.** Latency and cost are [recorded and reported](criteria.md#cost-and-latency), not gated ([open question 10](roadmap.md#open-questions)). You can gate a [pass rule per case](gate.md#metrics-that-are-not-pass-rates), such as "at most 4 model calls".
 - **No serving or operations.** Load testing, rollout and production monitoring are not covered.
 - **No tool to install yet.** See the [roadmap](roadmap.md).
 

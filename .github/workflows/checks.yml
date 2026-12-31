@@ -14,5 +14,7 @@ jobs:
         run: python3 .github/check_links.py
       - name: Check page length
         run: python3 .github/check_length.py
+      - name: Check the map against the sources page
+        run: python3 .github/check_map.py
       - name: Run the gate figures script
         run: python3 scripts/gate_numbers.py

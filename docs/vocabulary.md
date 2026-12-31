@@ -8,9 +8,9 @@ People use these words loosely. This repository uses them only as defined below.
 |---|---|---|
 | **Benchmark** | A fixed, published task, dataset and scoring rule, used to compare systems. Usually built by someone else. | A standard performance test suite |
 | **Evaluation (eval)** | A repeatable check of your system: a fixed set of cases, a pass rule for each, and several runs. Produces a pass rate per case and summary scores. | A test, repeated to measure how often it passes |
-| **Run** | One pass of your system over the cases, with every output graded pass or fail. | One test run |
+| **Run** | One execution of one case, with the output graded pass or fail. "5 runs" means that each case is executed 5 times. | One execution of a test |
 | **Eval suite** | The datasets, graders and thresholds you run for one system. | Your project's test suite |
-| **Golden set** | Inputs with known-good expected outputs or properties, reviewed by a human. | Fixtures with expected values |
+| **Golden answer** | The known-good output of a case, or the properties it must have, reviewed by a human. | An expected value |
 | **Grader** | The thing that decides if one output passes, or gives it a score. | An assertion |
 | **Rule-based grader** | Code that checks the output: exact match, regex, JSON schema, tool name and arguments. Cheap, fast and deterministic. | `assert x == y` |
 | **LLM-as-judge** | A language model, given a rubric, that grades another model's output. Flexible but non-deterministic and biased, so check it against humans. | A fuzzy assertion you also have to test |
@@ -28,7 +28,8 @@ People use these words loosely. This repository uses them only as defined below.
 - **Synthetic input**: an input written by you or by a model, not by a real user ([how](methodology.md#no-users-yet)).
 - **Dev set**: the cases you look at and tune against. The gate runs on it.
 - **Held-out set**: the cases you do not tune against and whose individual failures you do not read. You run it before a release.
-- **Regression set**: cases that once failed because of the model's behaviour, usually in use. They stay forever.
+- **Safety set**: cases that check for unsafe answers, including everything on your list of [what must never happen](methodology.md#1-define-the-task-and-success-criteria). It is outside the dev and held-out split, and runs on every change.
+- **Regression set**: cases that once failed because of the model's behaviour, usually in use. They stay forever, outside the dev and held-out split, and run on every change.
 
 **Gate** (rules in [Gate changes on results](gate.md))
 

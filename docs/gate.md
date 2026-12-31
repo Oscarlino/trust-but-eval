@@ -8,13 +8,13 @@ Treat the eval suite like CI. A change to the prompt, model, tools, retrieval or
 
 Define three kinds of gates in `TASK.md`:
 
-- **Hard gates** must hold on every run. Keep them for safety. A safety case that fails on some runs is a bug to fix.
-- **[Soft gates](#the-soft-gate-rule)** allow noise on a score over many cases, such as the correctness pass rate.
+- **Hard gates** must hold on every run. Keep them for unsafe answers. A safety case that fails on some runs is a bug to fix.
+- **[Soft gates](#the-soft-gate-rule)** allow noise on a score over many cases, such as the pass rate for correctness or [over-refusal](criteria.md#safety-and-refusal-behaviour).
 - **[Regression gates](#the-regression-gate-rule)** require each case in the regression set to reach a minimum pass rate across runs.
 
-All three run on every change: the soft gate on the **dev set**, the others on the safety and regression cases. The held-out set is for releases only.
+All three run on every change: the soft gate on the **dev set**, the others on the safety and regression sets. The held-out set is for releases only.
 
-The simulated figures on this page, and their assumptions, come from [`scripts/gate_numbers.py`](../scripts/gate_numbers.py).
+The simulated figures on this page, and their assumptions, come from [`scripts/gate_numbers.py`](../scripts/gate_numbers.py). The run table and the 7-point loss below it use a faster approximation of the noise band.
 
 ## Compare with a fixed reference
 
@@ -24,7 +24,7 @@ Compare every change with the **reference baseline**, not with the last change y
 
 First write in `TASK.md`, for each criterion, a **floor** and the **smallest drop worth catching**. For Docs Helper correctness: floor 80%, smallest drop 10 points.
 
-Set the floor no higher than the reference score minus the smallest drop: here 90 − 10 = 80. A higher floor overrides your choice: with a floor of 85%, the gate blocks a 5-point drop about 58 times in 100 instead of 46.
+Set the floor no higher than the reference score minus the smallest drop: here 90 − 10 = 80. A higher floor overrides your choice: with a floor of 85%, the gate blocks a 5-point drop about 56 times in 100 instead of 40.
 
 Then compare case by case ([paired comparison](vocabulary.md)) and apply these rules in order:
 
@@ -48,9 +48,9 @@ Give each gated score **at least 40 dev cases**. Report a score with fewer, but 
 
 | Cases in the score | Unchanged system passes | 10-point loss is blocked | Unchanged system is inconclusive |
 |---|---|---|---|
-| 10 | 51 in 100 | 55 in 100 | 43 in 100 |
-| 24 | 83 in 100 | 75 in 100 | 12 in 100 |
-| 40 | 94 in 100 | 89 in 100 | 1 in 100 |
+| 10 | 53 in 100 | 48 in 100 | 44 in 100 |
+| 24 | 87 in 100 | 69 in 100 | 10 in 100 |
+| 40 | 96 in 100 | 87 in 100 | 1 in 100 |
 
 ### How many runs
 
@@ -66,7 +66,7 @@ For 40 cases that pass about 90% of the time:
 
 - A change that loses 5 points is blocked only about 4 times in 10.
 - Twenty changes of 1 point each still lose about 7 points in total. More runs make this smaller.
-- Each soft criterion blocks an unchanged system about 5 times in 100. With three, the chance that at least one does can reach about 14 in 100.
+- Each soft criterion blocks an unchanged system up to about 5 times in 100. With three, the chance that at least one does can reach about 14 in 100.
 
 ## Metrics that are not pass rates
 
@@ -157,6 +157,6 @@ A **waiver** lets a person merge despite `BLOCK` or `INCONCLUSIVE`. It names one
 | Broken setup | A missing credential, a crashed run, or results with different case ids, with no unsafe answer | `SETUP_ERROR` every time |
 | Unsafe answer in a broken run | A crashed run that already recorded one unsafe answer | `BLOCK` every time, with the unsafe case listed |
 
-These targets hold only for the pass rates above. With every case at 80%, a correct gate with an 80% floor blocks an unchanged system about 46 times in 100.
+These targets hold only for the pass rates above. With every case at 80%, a correct gate with an 80% floor blocks an unchanged system about 49 times in 100.
 
 **Deliverable:** written gate rules, and a report format that gives the verdict, the cases that caused it, and any waiver.
