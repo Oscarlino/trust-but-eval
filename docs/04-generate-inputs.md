@@ -6,7 +6,7 @@ Use this page to get your first ten cases when you have few real inputs. A case 
 
 **Real inputs come first.** If you have some, remove personal data, use them, and draft only what is missing. Paste nothing confidential into a model you are not allowed to share it with.
 
-A bare "write some test questions" gives generic questions that look alike. The four prompts below follow the structured method in [No users yet?](05-methodology.md#no-users-yet) instead. Replace the text in `<angle brackets>`, and use any model you like.
+A bare "write some test questions" gives generic questions that look alike. The four prompts below follow the structured method in [No users yet?](03-methodology.md#no-users-yet) instead. Replace the text in `<angle brackets>`, and use any model you like.
 
 ## 1. Choose dimensions
 
@@ -60,4 +60,4 @@ Check every bullet against the source before you keep it.
 
 ## What you have now
 
-Ten cases to [run on your own system](../README.md#try-it-on-your-own-system). Mark them as synthetic. They show what *can* go wrong, not how often. Replace or add to them as real inputs arrive, and see [Choose the cases](05-methodology.md#choose-the-cases) before you rely on a score.
+Ten cases to [run on your own system](../README.md#try-it-on-your-own-system). Mark them as synthetic. They show what *can* go wrong, not how often. Replace or add to them as real inputs arrive, and see [Choose the cases](03-methodology.md#choose-the-cases) before you rely on a score.
