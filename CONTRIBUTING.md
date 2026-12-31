@@ -50,7 +50,7 @@ External contributors always open a pull request. One maintainer reviews it; for
 - **Stay vendor-neutral.** Mark vendor-specific examples as illustrative, with a neutral version alongside.
 - **Write for [these readers](README.md#who-this-is-for).** Short sentences, concrete examples, every term explained on first use.
 - **Say each thing once.** Link to the page that explains it. CI enforces a word limit per page: to add text, cut some first.
-- **Use the [Core vocabulary](docs/04-vocabulary.md).** If you need a new term, add it there first.
+- **Use the [Core vocabulary](docs/03-vocabulary.md).** If you need a new term, add it there first.
 - **Give a new criterion the six fields** of the catalogue: name, measures, how, pass, fail, pitfall.
 - **Open an issue before a large change**, so we can agree on direction first.
 

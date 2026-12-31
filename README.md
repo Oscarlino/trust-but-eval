@@ -4,7 +4,7 @@
 
 A practical, vendor-neutral guide to testing LLM models and deployed agents, built on ideas borrowed from software testing.
 
-> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See the [roadmap](docs/11-roadmap.md).
+> **Status:** Phase 1 of 3. This is a written guide; there is nothing to install yet. A small runnable harness comes next. See the [roadmap](docs/09-roadmap.md).
 
 ## The problem
 
@@ -19,12 +19,12 @@ An **evaluation** (or **eval**) replaces "it looked fine" with a repeatable chec
 All you need is a text file and the system you already have:
 
 1. Write one sentence saying what your system should do, and what it should refuse.
-2. Write ten real inputs. For each, write what a passing answer must contain. Short of inputs? [Draft them with a model](docs/06-generate-inputs.md).
+2. Write ten real inputs. For each, write what a passing answer must contain. Short of inputs? [Draft them with a model](docs/05-generate-inputs.md).
 3. Run each input five times and count the passes.
 4. Look at any case that passes only sometimes. A single manual test could have missed it.
 5. Change one thing, repeat, and compare case by case.
 
-Ten cases are enough to learn the habit, not to justify a release. The [methodology](docs/05-methodology.md#2-build-the-dataset) explains how to grow from there.
+Ten cases are enough to learn the habit, not to justify a release. The [methodology](docs/04-methodology.md#2-build-the-dataset) explains how to grow from there.
 
 ## What it is and is not
 
@@ -33,10 +33,10 @@ Ten cases are enough to learn the habit, not to justify a release. The [methodol
 | Test an LLM model or agent on your own task | Train or fine-tune models |
 | Measure pass rates over repeated runs | Give you a tool to install yet |
 | Block a change that makes pass rates worse | Gate on numbers such as latency, cost or recall@k |
-| Check answers, tool calls, safety and more ([seven criteria](docs/07-criteria.md)) | Monitor a system in production |
+| Check answers, tool calls, safety and more ([seven criteria](docs/06-criteria.md)) | Monitor a system in production |
 | Bound a risk you have tested | Prove that a system is safe |
 
-Working on retrieval or model deployment? [This page](docs/02-rag-and-deployment.md) says what applies to you.
+Working on retrieval or model deployment? [This page](docs/01-one-good-result-is-not-proof.md#if-you-build-retrieval-or-deploy-models) says what applies to you.
 
 ## How it works
 
@@ -57,7 +57,7 @@ flowchart TB
     class F gate
 ```
 
-The [methodology](docs/05-methodology.md) covers each step, and ends each one with something you can show a reviewer.
+The [methodology](docs/04-methodology.md) covers each step, and ends each one with something you can show a reviewer.
 
 ## Who this is for
 
@@ -65,18 +65,18 @@ You don't need any background in evaluation. Start with the row closest to your 
 
 | You are | Your question | Start with |
 |---|---|---|
-| **AI engineer** | How do I test what I built? | [Methodology](docs/05-methodology.md) |
-| **RAG or model deployment engineer** | How can this help my work, and where does it stop? | [From ML engineering to evals](docs/02-rag-and-deployment.md) |
-| **QA or software engineer** | How does this differ from the testing I know? | [From QA to evals](docs/01-from-qa-to-evals.md) |
-| **Product manager or domain expert** | How do I describe what "good" looks like? | [Define the task and success criteria](docs/05-methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/07-criteria.md) |
-| **Tech lead** | How do we catch a worse version before we ship it? | [Gate changes on results](docs/08-gate.md) |
-| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/10-architecture.md) and [roadmap](docs/11-roadmap.md) |
+| **AI engineer** | How do I test what I built? | [Methodology](docs/04-methodology.md) |
+| **RAG or model deployment engineer** | How can this help my work, and where does it stop? | [If you build retrieval or deploy models](docs/01-one-good-result-is-not-proof.md#if-you-build-retrieval-or-deploy-models) |
+| **QA or software engineer** | How does this differ from the testing I know? | [If you test software](docs/01-one-good-result-is-not-proof.md#if-you-test-software) |
+| **Product manager or domain expert** | How do I describe what "good" looks like? | [Define the task and success criteria](docs/04-methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/06-criteria.md) |
+| **Tech lead** | How do we catch a worse version before we ship it? | [Gate changes on results](docs/07-gate.md) |
+| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/08-architecture.md) and [roadmap](docs/09-roadmap.md) |
 
 ## Reference pages
 
-- [Core vocabulary](docs/04-vocabulary.md): what each term means here.
-- [Running example](docs/03-running-example.md): Docs Helper, the imaginary support agent used in every example.
-- [Sources](docs/12-sources.md): annotated further reading, also as an [interactive map](https://oscarlino.github.io/trust-but-eval/docs/13-sources-map.html).
+- [Core vocabulary](docs/03-vocabulary.md): what each term means here.
+- [Running example](docs/02-running-example.md): Docs Helper, the imaginary support agent used in every example.
+- [Sources](docs/10-sources.md): annotated further reading, also as an [interactive map](https://oscarlino.github.io/trust-but-eval/docs/10bis-sources-map.html).
 - [Gate figures script](scripts/gate_numbers.py): reproduces the figures in the gate rules.
 
 ## Contributing
@@ -85,7 +85,7 @@ Contributions are welcome now, before the harness exists. The most useful ones:
 
 - **Challenge the guide.** If a definition or a step is wrong or misleading, open an issue with a concrete case.
 - **Share a failure story**: a time a model or agent looked fine in testing and failed in use. Remove anything confidential.
-- **Propose a quality criterion**, using the same six fields as the [catalogue](docs/07-criteria.md).
+- **Propose a quality criterion**, using the same six fields as the [catalogue](docs/06-criteria.md).
 - **Point out jargon** that is not explained.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.

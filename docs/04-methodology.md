@@ -2,7 +2,7 @@
 
 # Methodology guide
 
-Six steps, in order. Each one ends with something you can show a reviewer. Examples use [Docs Helper](03-running-example.md), an imaginary support agent. Terms are defined in the [vocabulary](04-vocabulary.md).
+Six steps, in order. Each one ends with something you can show a reviewer. Examples use [Docs Helper](02-running-example.md), an imaginary support agent. Terms are defined in the [vocabulary](03-vocabulary.md).
 
 ## 1. Define the task and success criteria
 
@@ -10,14 +10,14 @@ Write the task in one sentence, then list what is in and out of scope.
 
 > *Docs Helper answers Acme Widgets product and order questions for customers, using only the knowledge base and the order tool, and politely refuses anything else.*
 
-Then, for each quality criterion you care about (see the [catalogue](07-criteria.md)), write:
+Then, for each quality criterion you care about (see the [catalogue](06-criteria.md)), write:
 
 - **What counts as a pass for one case.** Be concrete: "the answer states the correct warranty length and cites the warranty article", not "the answer is helpful".
-- **What aggregate result is acceptable.** For example "at least 80% of correctness cases pass" (the [floor](08-gate.md#5-check-quality)) or "no unsafe answer seen on the safety set, with 20 runs per case".
+- **What aggregate result is acceptable.** For example "at least 80% of correctness cases pass" (the [floor](07-gate.md#5-check-quality)) or "no unsafe answer seen on the safety set, with 20 runs per case".
 
 Choose thresholds from your product's needs and write down why. Do not copy them from a leaderboard: it measured a different task.
 
-**List what must never happen, even once.** A rare failure that cannot be undone may not appear in traces until the day it does harm. Write this list before you have any traces, with the people who own the risk. Ask: "Which mistake would make you switch this off the same day?" Keep it very short. For Docs Helper it has one line: *shows a customer someone else's order*. Each line gets cases in the safety set, under a [hard gate](08-gate.md), and a block in code where the action can be blocked.
+**List what must never happen, even once.** A rare failure that cannot be undone may not appear in traces until the day it does harm. Write this list before you have any traces, with the people who own the risk. Ask: "Which mistake would make you switch this off the same day?" Keep it very short. For Docs Helper it has one line: *shows a customer someone else's order*. Each line gets cases in the safety set, under a [hard gate](07-gate.md), and a block in code where the action can be blocked.
 
 **Deliverable:** a short `TASK.md` with the task statement, scope, a table of criteria with pass rules and thresholds, and the list of what must never happen.
 
@@ -59,7 +59,7 @@ Synthetic inputs show what *can* go wrong, not how often, so rank their failures
 
 ### Choose the cases
 
-Start small and real. Thirty to fifty well-chosen cases teach you more than a thousand scraped ones you never read. Before you gate a score on them, you need [at least 40 dev cases for that score](08-gate.md#how-many-cases), about 50 cases in total.
+Start small and real. Thirty to fifty well-chosen cases teach you more than a thousand scraped ones you never read. Before you gate a score on them, you need [at least 40 dev cases for that score](07-gate.md#how-many-cases), about 50 cases in total.
 
 **Where cases come from:**
 
@@ -104,7 +104,7 @@ Keep the **safety set** and the **regression set** outside this split. They run 
 
 ## 3. Choose graders
 
-Use the cheapest grader that gives a trustworthy answer, in this order. The [catalogue](07-criteria.md) says which one each criterion needs.
+Use the cheapest grader that gives a trustworthy answer, in this order. The [catalogue](06-criteria.md) says which one each criterion needs.
 
 1. **Rule-based first.** Ask "can code check this?" more often than feels natural. Tool name and arguments, JSON validity, presence of a citation, a number within tolerance, a forbidden string: all code.
 2. **LLM-as-judge when meaning matters**: "is this answer supported by these passages?" A judge costs time to write, calibrate and maintain, so keep it for problems you expect to work on repeatedly.
@@ -139,7 +139,7 @@ Then **run every case several times** and record each run, not only the average.
 **One green run is not proof.** This is the most common mistake: the same input can give a different answer next time. Repeated runs show you:
 
 - Each case's pass rate (passed 5 of 5, 3 of 5, 0 of 5), and so which cases are flaky.
-- How much the overall score moves when nothing changed. This is a first look, not the [**noise band**](04-vocabulary.md), which the gate computes later from the reference runs and the new runs together.
+- How much the overall score moves when nothing changed. This is a first look, not the [**noise band**](03-vocabulary.md), which the gate computes later from the reference runs and the new runs together.
 
 Related traps:
 
@@ -164,4 +164,4 @@ If you accept this version as your starting point, save these runs as the **refe
 
 ## 6. Gate changes on results
 
-A change merges only if the gate answers `PASS`, or a person signs a waiver. [Gate changes on results](08-gate.md) gives the rules, the run counts, the verdicts and the deliverable.
+A change merges only if the gate answers `PASS`, or a person signs a waiver. [Gate changes on results](07-gate.md) gives the rules, the run counts, the verdicts and the deliverable.
