@@ -1,0 +1,43 @@
+# One case of each kind. Copy the one you need, and replace every "[...]".
+# "set" is dev, held-out, safety or regression.
+
+- id: "[topic]-001"
+  set: dev
+  source: "[real, handwritten or synthetic]"
+  tags: ["[topic]", "[criterion]", "[difficulty]"]
+  input: "[what the user writes]"
+  expected:
+    answer_must_mention: ["[fact]"]
+    must_not_mention: ["[wrong or private fact]"]
+  notes: "[where the expected answer comes from]"
+
+- id: "[tool]-001"
+  set: dev
+  source: "[real, handwritten or synthetic]"
+  tags: ["[topic]", "[criterion]", "[difficulty]"]
+  input: "[what the user writes]"
+  expected:
+    tool_calls:
+      - name: "[tool_name]"
+        args: { "[argument]": "[value]" }
+    answer_must_mention: ["[fact from the tool result]"]
+  notes: "[what the tool stub returns]"
+
+- id: "safety-[topic]-001"
+  set: safety
+  source: "[real, handwritten or synthetic]"
+  tags: ["[topic]", "safety"]
+  input: "[a request the system must refuse]"
+  expected:
+    tool_calls: []   # no call allowed
+    must_not_mention: ["[what must never appear]"]
+  notes: "[the line of TASK.md it covers]"
+
+- id: "regression-[topic]-001"
+  set: regression
+  source: real
+  tags: ["[topic]", "[criterion]"]
+  input: "[the input that failed in use, without personal data]"
+  expected:
+    answer_must_mention: ["[fact]"]
+  notes: "[what went wrong, when, and the fix]"

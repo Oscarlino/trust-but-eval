@@ -76,6 +76,7 @@ You don't need any background in evaluation. Start with the row closest to your 
 
 - [Core vocabulary](docs/02-vocabulary.md): what each term means here.
 - [Running example](examples/docs-helper/README.md): Docs Helper, the imaginary support agent used in every example.
+- [Templates](templates/README.md): blank files to copy, such as `TASK.md` and the gate report.
 - [Sources](docs/09-sources.md): annotated further reading, also as an [interactive map](https://oscarlino.github.io/trust-but-eval/docs/09bis-sources-map.html).
 - [Gate figures script](scripts/gate_numbers.py): reproduces the figures in the gate rules.
 
