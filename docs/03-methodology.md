@@ -2,7 +2,7 @@
 
 # Methodology guide
 
-Six steps, in order. Each one ends with something you can show a reviewer. Examples use [Docs Helper](../examples/docs-helper/README.md), an imaginary support agent. Terms are defined in the [vocabulary](02-vocabulary.md).
+Six steps, in order. Each one ends with something you can show a reviewer: copy the [templates](../templates/README.md) to start. Examples use [Docs Helper](../examples/docs-helper/README.md), an imaginary support agent. Terms are defined in the [vocabulary](02-vocabulary.md).
 
 ## 1. Define the task and success criteria
 

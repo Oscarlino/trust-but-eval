@@ -20,6 +20,7 @@ LIMITS = {
 def main():
     pages = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("docs/*.md"))
     pages += sorted(ROOT.glob("examples/**/*.md"))
+    pages += sorted(ROOT.glob("templates/*.md"))
     too_long = 0
     for page in pages:
         name = page.relative_to(ROOT).as_posix()

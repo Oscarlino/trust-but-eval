@@ -42,6 +42,7 @@ Planned repository layout (today, `examples/` holds only a description of Docs H
 docs/            this guide, one page per topic
 examples/
   docs-helper/   TASK.md, dataset, stub tools, graders
+templates/       blank files to copy into your own project
 scripts/         reproduces the figures in the guide
 harness/         Phase 2: case format, result format, adapter, gate, report
 ```
