@@ -1,10 +1,10 @@
-[Back to the gate](gate.md)
+[Back to the gate](08-gate.md)
 
 # Test the gate itself
 
 *For people who build a gate.*
 
-Test your [gate](gate.md) with made-up results, without calling a model. Generate pass and fail records for 40 cases, **each with a true pass rate of 90%** in the reference. Use 5 runs, a floor of 80%, a smallest drop of 10 points and a fixed random seed.
+Test your [gate](08-gate.md) with made-up results, without calling a model. Generate pass and fail records for 40 cases, **each with a true pass rate of 90%** in the reference. Use 5 runs, a floor of 80%, a smallest drop of 10 points and a fixed random seed.
 
 | Test | What you feed the gate | Required result |
 |---|---|---|
@@ -18,6 +18,6 @@ These targets hold only for the pass rates above. With every case at 80%, a corr
 
 ## Exit codes
 
-The [verdicts](gate.md#verdicts-and-waivers) list the exit code of each. Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script or a mistyped option often returns them.
+The [verdicts](08-gate.md#verdicts-and-waivers) list the exit code of each. Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script or a mistyped option often returns them.
 
 **Deliverable:** written gate rules, and a report format that gives the verdict, the cases that caused it, and any waiver.

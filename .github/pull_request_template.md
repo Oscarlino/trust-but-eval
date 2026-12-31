@@ -11,5 +11,5 @@ Issue:
 
 - [ ] No statistic or claim without a source
 - [ ] New external sources are linked and marked *to verify*
-- [ ] Terms match [Core vocabulary](https://github.com/Oscarlino/trust-but-eval/blob/main/docs/vocabulary.md)
+- [ ] Terms match [Core vocabulary](https://github.com/Oscarlino/trust-but-eval/blob/main/docs/04-vocabulary.md)
 - [ ] Vendor-specific examples are marked as illustrative, with a neutral version

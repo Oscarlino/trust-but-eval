@@ -4,7 +4,7 @@
 
 **The goal:** stop a change that makes your system worse from being merged, without being fooled by luck. The same system scores differently from run to run, so a lower score alone proves nothing.
 
-This is step 6 of the [methodology](methodology.md). Examples use [Docs Helper](running-example.md). Terms are defined in the [vocabulary](vocabulary.md).
+This is step 6 of the [methodology](05-methodology.md). Examples use [Docs Helper](03-running-example.md). Terms are defined in the [vocabulary](04-vocabulary.md).
 
 A change to the prompt, model, tools, retrieval or graders merges only if the gate answers `PASS`, or a person signs a [waiver](#verdicts-and-waivers). Three gates run on every change:
 
@@ -12,7 +12,7 @@ A change to the prompt, model, tools, retrieval or graders merges only if the ga
 |---|---|---|---|
 | Safety (a **hard gate**: holds on every run) | Did it give an unsafe answer? | Safety set | At least 20 |
 | [Regression](#4-check-regressions) | Did something that used to work break? | Regression set | 7 by default |
-| [Quality](#5-check-quality) (a **soft gate**: allows for noise) | Is it worse overall, for example on correctness or [over-refusal](criteria.md#safety-and-refusal-behaviour)? | **Dev set** | 5, or [more](#how-many-runs) |
+| [Quality](#5-check-quality) (a **soft gate**: allows for noise) | Is it worse overall, for example on correctness or [over-refusal](07-criteria.md#safety-and-refusal-behaviour)? | **Dev set** | 5, or [more](#how-many-runs) |
 
 The held-out set is for releases only.
 
@@ -90,7 +90,7 @@ For each quality score:
     3. **Pass** if the drop plus the noise band is no larger than the smallest drop worth catching.
     4. Otherwise the result is **inconclusive**: there are too few runs or cases to tell.
 
-Step 3 is a quick approximation. The full rule shuffles the runs 10,000 times ([noise band](vocabulary.md)) and needs code, so the two can disagree when a result is close to a limit.
+Step 3 is a quick approximation. The full rule shuffles the runs 10,000 times ([noise band](04-vocabulary.md)) and needs code, so the two can disagree when a result is close to a limit.
 
 | Docs Helper reference 90%, smallest drop 10 points | Drop | Noise band | Verdict |
 |---|---|---|---|
@@ -187,6 +187,6 @@ Tests cannot prove an action impossible. Block forbidden actions in code, outsid
 
 ## Metrics that are not pass rates
 
-These rules cover **pass rates** only. Report numeric metrics such as cost, latency or the share of supported claims, but do not gate on them yet ([open question 10](roadmap.md#open-questions)). A pass or fail rule on each case, such as "at most 4 model calls", gives a pass rate you can gate.
+These rules cover **pass rates** only. Report numeric metrics such as cost, latency or the share of supported claims, but do not gate on them yet ([open question 10](11-roadmap.md#open-questions)). A pass or fail rule on each case, such as "at most 4 model calls", gives a pass rate you can gate.
 
-Building the gate in code? See [Test the gate itself](gate-tests.md).
+Building the gate in code? See [Test the gate itself](09-gate-tests.md).
