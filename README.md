@@ -68,12 +68,10 @@ You don't need any background in evaluation. Start with the row closest to your 
 
 | You are | Your question | Start with |
 |---|---|---|
-| **AI engineer** | How do I test what I built? | [Methodology](docs/03-methodology.md) |
-| **RAG or model deployment engineer** | How can this help my work, and where does it stop? | [If you build retrieval or deploy models](docs/01-one-good-result-is-not-proof.md#if-you-build-retrieval-or-deploy-models) |
-| **QA or software engineer** | How does this differ from the testing I know? | [If you test software](docs/01-one-good-result-is-not-proof.md#if-you-test-software) |
-| **Product manager or domain expert** | How do I describe what "good" looks like? | [Define the task and success criteria](docs/03-methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/05-criteria.md) |
-| **Tech lead** | How do we catch a worse version before we ship it? | [Gate changes on results](docs/06-gate.md) |
-| **Tool builder or contributor** | What will be built, and where can I help? | [Architecture](docs/07-architecture.md) and [roadmap](docs/08-roadmap.md) |
+| **Software engineer** | How do I test a feature that uses a model, and stop bad changes from shipping? | [Methodology](docs/03-methodology.md), then [gate changes on results](docs/06-gate.md) |
+| **QA engineer** | How does this differ from the testing I know? | [If you test software](docs/01-one-good-result-is-not-proof.md#if-you-test-software) |
+| **AI or ML engineer**, including RAG and model deployment | What carries over from the metrics I know? | [If you build retrieval or deploy models](docs/01-one-good-result-is-not-proof.md#if-you-build-retrieval-or-deploy-models) |
+| **Product manager or domain expert** | How do I say what "good" means? | [Define the task and success criteria](docs/03-methodology.md#1-define-the-task-and-success-criteria), then the [criteria catalogue](docs/05-criteria.md) |
 
 ## Reference pages
 
