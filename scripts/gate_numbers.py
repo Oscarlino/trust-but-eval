@@ -7,10 +7,13 @@ Assumptions:
 - A change that is "1 point worse" lowers every case's pass rate by 0.01.
 - The new soft gate includes the floor (80%) unless a line says otherwise.
 - Simulated figures use a fixed seed. They move slightly with another seed.
+- "Real shuffle" is the rule in the guide. "Formula band" is a faster
+  approximation of it, used for the run table and the long series of changes.
 """
 
 import random
 from bisect import bisect_left
+from concurrent.futures import ProcessPoolExecutor
 from math import comb, sqrt
 
 CASES = 40
@@ -99,8 +102,8 @@ def verdict(ref, cand, n, worth, band, floor=FLOOR):
     return "PASS" if drop + band <= worth + 1e-9 else "INCONCLUSIVE"
 
 
-def rates_of_verdicts(rates, n, worth, points, trials, shuffles=0,
-                      floor=FLOOR):
+def count_verdicts(rates, n, worth, points, trials, shuffles=0,
+                   floor=FLOOR):
     counts = {"PASS": 0, "BLOCK": 0, "INCONCLUSIVE": 0}
     for _ in range(trials):
         ref, cand = runs(rates, n), runs(worse(rates, points), n)
@@ -109,7 +112,37 @@ def rates_of_verdicts(rates, n, worth, points, trials, shuffles=0,
         else:
             band = formula_band(ref, cand, n)
         counts[verdict(ref, cand, n, worth, band, floor)] += 1
-    return "  ".join(f"{k} {100 * v / trials:.0f}%" for k, v in counts.items())
+    return counts
+
+
+def percentages(counts):
+    total = sum(counts.values())
+    return "  ".join(f"{k} {100 * v / total:.0f}%" for k, v in counts.items())
+
+
+def rates_of_verdicts(rates, n, worth, points, trials, floor=FLOOR):
+    """Verdict shares with the formula band."""
+    return percentages(count_verdicts(rates, n, worth, points, trials,
+                                      floor=floor))
+
+
+# Soft gate odds quoted in the guide: cases, pass rate, floor, true drop.
+SHUFFLED = [
+    (40, 0.9, 0.80, 0), (40, 0.9, 0.80, 5), (40, 0.9, 0.80, 10),
+    (40, 0.9, 0.85, 5),
+    (24, 0.9, 0.80, 0), (24, 0.9, 0.80, 10),
+    (10, 0.9, 0.80, 0), (10, 0.9, 0.80, 10),
+    (40, 0.8, 0.80, 0),
+]
+PARTS = 8  # each setting is split in parts, so that they can run in parallel
+
+
+def shuffled_part(job):
+    """250 trials of one setting with the real rule (worth 10%, 5 runs)."""
+    seed, (cases, rate, floor, points) = job
+    random.seed(seed)
+    return count_verdicts([rate] * cases, 5, 0.10, points, 250,
+                          shuffles=1000, floor=floor)
 
 
 def new_drift(rates, n, worth, trials=1000, changes=20, floor=FLOOR):
@@ -147,6 +180,15 @@ def upper_bound(n):
 
 
 def main():
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        # The slow simulations run in the background while the rest prints.
+        shuffled = [pool.submit(shuffled_part, (100 * i + part, setting))
+                    for i, setting in enumerate(SHUFFLED)
+                    for part in range(PARTS)]
+        report(shuffled)
+
+
+def report(shuffled):
     random.seed(1)
     print("== Old soft gate, 20 changes each 1 point worse ==")
     for name, rates in MIXES.items():
@@ -187,30 +229,17 @@ def main():
             print(f"{head}, 20 changes of 1 point: lost {lost:.1f} points, "
                   f"over 10 points in {over:.1%} of series")
 
-    print("\n== New soft gate, real shuffle (all cases 90%, worth 10%, "
-          "5 runs) ==")
-    random.seed(3)
-    for points in (0, 5, 10):
-        result = rates_of_verdicts(
-            MIXES["all cases 90%"], 5, 0.10, points, 600, shuffles=2000)
-        print(f"true drop {points}: {result}")
+    print("\n== New soft gate, real shuffle (worth 10%, 5 runs) ==")
+    for i, (cases, rate, floor, points) in enumerate(SHUFFLED):
+        total = {}
+        for part in shuffled[i * PARTS:(i + 1) * PARTS]:
+            for name, count in part.result().items():
+                total[name] = total.get(name, 0) + count
+        print(f"{cases} cases at {rate:.0%}, floor {floor:.0%}, "
+              f"true drop {points}: {percentages(total)}")
 
-    print("\n== Floor choice (all cases 90%, worth 10%, 5 runs) ==")
-    random.seed(4)
-    for floor in (0.0, 0.85, 0.80):
-        for points in (0, 5, 10):
-            result = rates_of_verdicts(MIXES["all cases 90%"], 5, 0.10,
-                                       points, 4000, floor=floor)
-            print(f"floor {floor:.0%}, true drop {points}: {result}")
-
-    print("\n== Fewer cases (all cases 90%, worth 10%, 5 runs) ==")
-    random.seed(5)
-    for cases in (10, 24, CASES):
-        for points in (0, 5, 10):
-            result = rates_of_verdicts([0.9] * cases, 5, 0.10, points, 4000)
-            print(f"{cases} cases, true drop {points}: {result}")
-
-    print("\n== Gate tests at other pass rates (40 cases, worth 10%, 5 runs) ==")
+    print("\n== Gate tests at other pass rates (formula band, 40 cases, "
+          "worth 10%, 5 runs) ==")
     random.seed(6)
     for p in (0.9, 0.8):
         for floor in (0.0, FLOOR):
@@ -224,7 +253,8 @@ def main():
             print(f"{head}, series: lost {lost:.1f} points, "
                   f"over 10 points in {over:.1%} of series")
 
-    print("\n== Run table: 20 point drop, 5 runs (all cases 90%) ==")
+    print("\n== Run table (formula band): 20 point drop, 5 runs "
+          "(all cases 90%) ==")
     random.seed(7)
     for floor in (0.0, FLOOR):
         for points in (0, 20):

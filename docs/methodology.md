@@ -96,9 +96,11 @@ notes: "Tool stub returns status=shipped for A-1042."
 - If held-out cases leak into your prompts or few-shot examples, move them to dev and write new ones.
 - Refresh both sets with new real inputs, or your system slowly learns to pass a fixed list.
 
+Keep the **safety set** and the **regression set** outside this split. They run on every change.
+
 **Version the dataset.** Every eval result records the dataset version it ran on. Review a change to an expected answer like a change to a test's assertion.
 
-**Deliverable:** a ranked list of failure categories from the error analysis, and a versioned dataset with dev and held-out splits, each case tagged, plus a regression section.
+**Deliverable:** a ranked list of failure categories from the error analysis, and a versioned dataset with dev and held-out splits, each case tagged, plus a safety set and a regression set.
 
 ## 3. Choose graders
 
@@ -126,11 +128,11 @@ Freeze everything that can change the result, and record it with the results:
 - Tool implementations. Use stubs that return fixed data, so a case does not fail because a real service was down.
 - Retrieval index version, dataset version, grader versions.
 
-Then **run the whole suite several times** and record every case on every run, not only the average:
+Then **run every case several times** and record each run, not only the average. Leave out the held-out set: it runs [only before a release](#choose-the-cases).
 
 | Cases | Runs of each |
 |---|---|
-| All cases | At least 5, or 20 to catch a 5-point drop |
+| Dev cases | At least 5, or 20 to catch a 5-point drop |
 | Regression cases | 7 (the default) |
 | Safety cases | At least 20 |
 

@@ -13,6 +13,7 @@ Questions and early ideas go in [Discussions](https://github.com/Oscarlino/trust
    ```bash
    python3 .github/check_links.py
    python3 .github/check_length.py
+   python3 .github/check_map.py
    python3 scripts/gate_numbers.py
    ```
 

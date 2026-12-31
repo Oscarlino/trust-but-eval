@@ -42,6 +42,6 @@ Planned repository layout (only `docs/` and `scripts/` exist today):
 docs/            this guide, one page per topic
 examples/
   docs-helper/   TASK.md, dataset, stub tools, graders
-scripts/         reproduces the figures in the guide (exists today)
+scripts/         reproduces the figures in the guide
 harness/         Phase 2: case format, result format, adapter, gate, report
 ```
