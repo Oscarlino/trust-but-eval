@@ -6,7 +6,7 @@ What each source is useful for, and what to be careful about. A listing is not a
 
 Every entry is *to verify* until the maintainer who did not add it [has checked it](../CONTRIBUTING.md#how-sources-are-verified). Research papers were summarised from their abstracts only, unless stated otherwise.
 
-Prefer a map? The [interactive map](https://oscarlino.github.io/trust-but-eval/docs/sources-map.html) shows the same sources, with a route for each common problem. This page is the reference; when you change an entry here, update the map too.
+Prefer a map? The [interactive map](https://oscarlino.github.io/trust-but-eval/docs/sources-map.html) shows the same sources, with a route for each common problem. This page is the reference; when you change an entry here, update the map too. CI checks that the links and the *to verify* marks match.
 
 ## Start here
 
@@ -17,7 +17,9 @@ If you read only three: [Demystifying evals for AI agents](https://www.anthropic
 - **[AI Evals Explained](https://priyankavergadia.substack.com/p/ai-evals-explained)**, Priyanka Vergadia, 2026 (*to verify*). A beginner's overview: golden datasets, graders, evals on pull requests and on live traffic. **Careful:** it cites no sources, so treat its numbers as advice, not evidence.
 - **[Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)**, Anthropic, 2026 (*to verify*). Start from real failures, combine three kinds of graders, run several trials, and grade the outcome rather than a fixed sequence of tool calls. **Careful:** published by a model vendor.
 - **[Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/)**, Hamel Husain, 2024 (*to verify*). Three levels: assertions on every change, human and model review of traces, then A/B tests.
-- **[AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)**, Hamel Husain and Shreya Shankar, 2026 (*to verify*). A long FAQ that puts error analysis before infrastructure, as in [step 5](methodology.md#5-iterate). **Careful:** only partly read when this entry was written.
+- **[AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)**, Hamel Husain and Shreya Shankar, 2026 (*to verify*). A long FAQ that puts error analysis before infrastructure, as in [step 2](methodology.md#start-with-error-analysis). **Careful:** only partly read when this entry was written.
+- **[What is the best approach for generating synthetic data?](https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html)**, Hamel Husain and Shreya Shankar, 2025, updated 2026 (*to verify*). One answer from that FAQ, and the method behind [No users yet?](methodology.md#no-users-yet). **Careful:** the authors sell a course on evals.
+- **[Evals are expensive to build and maintain](https://www.linkedin.com/posts/hamelhusain_evals-are-expensive-to-build-and-maintain-activity-7543360168722444289-3MOI)**, Hamel Husain, 2026 (*to verify*). A short post: do error analysis first, fix plain bugs, and keep evals for the failures that remain. **Careful:** a LinkedIn post, given as opinion.
 - **[Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)**, OpenAI documentation (*to verify*). Building a dataset from varied cases, and calibrating automated graders against people. **Careful:** published by a model vendor.
 
 ## From software testing to evals
