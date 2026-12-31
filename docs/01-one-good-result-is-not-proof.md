@@ -31,7 +31,7 @@ flowchart LR
 | Pass or fail | Pass rate over trials | [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) distinguishes "at least one of k trials succeeds" (pass@k) from "all k trials succeed" (pass^k). |
 | Regression test | Regression set, each case held to a minimum pass rate | The same [Anthropic article](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (*to verify*) says regression evals should pass nearly 100% of the time. |
 | Flaky test | Expected variation, which you measure | Rerunning until green hides real failures. |
-| CI gate | Gate that allows for the noise band | A small score movement may be noise, and sometimes there is not enough evidence to decide ([verdicts](07-gate.md#verdicts-and-waivers)). [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes an "inconclusive" verdict. |
+| CI gate | Gate that allows for the noise band | A small score movement may be noise, and sometimes there is not enough evidence to decide ([verdicts](06-gate.md#verdicts-and-waivers)). [AgentAssay](https://arxiv.org/abs/2603.02601) (*to verify*) also proposes an "inconclusive" verdict. |
 | Code coverage | Coverage of topics, tools and edge cases by your dataset | A prompt or a model has no lines of code to cover. |
 
 Where the analogy stops working:
@@ -50,17 +50,17 @@ flowchart LR
 
 | You know | Here | What differs |
 |---|---|---|
-| Test set | [Held-out set](03-vocabulary.md), run before a release | Daily changes are gated on the dev set. |
+| Test set | [Held-out set](02-vocabulary.md), run before a release | Daily changes are gated on the dev set. |
 | Metric such as accuracy | Pass rate per case, over repeated runs | The same input can pass on one run and fail on the next. |
-| Permutation test | [Noise band](03-vocabulary.md), shuffled within each case | It covers randomness between runs, not inputs you did not include. |
-| Model in production | [Reference baseline](07-gate.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
-| Retrieval quality versus answer quality | Grade retrieval separately from [groundedness](06-criteria.md#groundedness) | An answer can be grounded and still wrong. |
+| Permutation test | [Noise band](02-vocabulary.md), shuffled within each case | It covers randomness between runs, not inputs you did not include. |
+| Model in production | [Reference baseline](06-gate.md#compare-with-a-fixed-reference) | It moves only on purpose, in a reviewed pull request. |
+| Retrieval quality versus answer quality | Grade retrieval separately from [groundedness](05-criteria.md#groundedness) | An answer can be grounded and still wrong. |
 
 Where the guide stops:
 
-- **No retrieval metrics.** Recall@k, MRR and nDCG are not covered. See [further reading](10-sources.md#agents-retrieval-robustness-and-safety).
-- **No gate on raw numbers.** Latency and cost are [recorded and reported](06-criteria.md#cost-and-latency), not gated ([open question 10](09-roadmap.md#open-questions)). You can gate a [pass rule per case](07-gate.md#metrics-that-are-not-pass-rates), such as "at most 4 model calls".
+- **No retrieval metrics.** Recall@k, MRR and nDCG are not covered. See [further reading](09-sources.md#agents-retrieval-robustness-and-safety).
+- **No gate on raw numbers.** Latency and cost are [recorded and reported](05-criteria.md#cost-and-latency), not gated ([open question 10](08-roadmap.md#open-questions)). You can gate a [pass rule per case](06-gate.md#metrics-that-are-not-pass-rates), such as "at most 4 model calls".
 - **No serving or operations.** Load testing, rollout and production monitoring are not covered.
-- **No tool to install yet.** See the [roadmap](09-roadmap.md).
+- **No tool to install yet.** See the [roadmap](08-roadmap.md).
 
-Then read [step 6, the gate](07-gate.md).
+Then read [step 6, the gate](06-gate.md).

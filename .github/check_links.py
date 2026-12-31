@@ -32,6 +32,7 @@ def anchors(path):
 
 def main():
     pages = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("docs/*.md"))
+    pages += sorted(ROOT.glob("examples/**/*.md"))
     broken, checked = [], 0
     for page in pages:
         for link in LINK.findall(text_of(page)):

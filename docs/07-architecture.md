@@ -4,7 +4,7 @@
 
 This is the design Phase 2 will follow. It is a sketch, open to change through issues.
 
-Phase 2 does not rebuild a runner or graders: existing tools already have them (see [Tools](10-sources.md#tools)). It adds what carries across tools: a case format, a result format and the [gate](07-gate.md). One existing tool is connected first, through an adapter.
+Phase 2 does not rebuild a runner or graders: existing tools already have them (see [Tools](09-sources.md#tools)). It adds what carries across tools: a case format, a result format and the [gate](06-gate.md). One existing tool is connected first, through an adapter.
 
 ```text
  cases (versioned, dev / held-out)
@@ -36,7 +36,7 @@ Design choices:
 - **Everything is a file.** Cases, configurations, results and reports are plain text (planned: JSONL and YAML), so they can be diffed and reviewed in pull requests.
 - **Planned language: Python**, since that is what most of the intended readers already use.
 
-Planned repository layout (only `docs/` and `scripts/` exist today):
+Planned repository layout (today, `examples/` holds only a description of Docs Helper, and `harness/` does not exist):
 
 ```text
 docs/            this guide, one page per topic
@@ -50,7 +50,7 @@ harness/         Phase 2: case format, result format, adapter, gate, report
 
 *For people who build a gate.*
 
-Test your [gate](07-gate.md) with made-up results, without calling a model. Generate pass and fail records for 40 cases, **each with a true pass rate of 90%** in the reference. Use 5 runs, a floor of 80%, a smallest drop of 10 points and a fixed random seed.
+Test your [gate](06-gate.md) with made-up results, without calling a model. Generate pass and fail records for 40 cases, **each with a true pass rate of 90%** in the reference. Use 5 runs, a floor of 80%, a smallest drop of 10 points and a fixed random seed.
 
 | Test | What you feed the gate | Required result |
 |---|---|---|
@@ -64,4 +64,4 @@ These targets hold only for the pass rates above. With every case at 80%, a corr
 
 ### Exit codes
 
-The [verdicts](07-gate.md#verdicts-and-waivers) list the exit code of each. Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script or a mistyped option often returns them.
+The [verdicts](06-gate.md#verdicts-and-waivers) list the exit code of each. Treat any other exit code as `SETUP_ERROR`. Codes 1 and 2 are not used because a crashed Python script or a mistyped option often returns them.
